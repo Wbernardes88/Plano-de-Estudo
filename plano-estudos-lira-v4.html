@@ -7,619 +7,653 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#080810;--s1:#0f0f18;--s2:#14141f;--s3:#1a1a28;--s4:#222233;
+  --bg:#080810;--s1:#0f0f18;--s2:#14141f;--s3:#1c1c2a;--s4:#222233;
   --b1:#ffffff06;--b2:#ffffff10;--b3:#ffffff1c;--b4:#ffffff28;
-  --accent:#7c6af7;--a2:#fb923c;--a3:#34d399;--a4:#22d3ee;
+  --accent:#7c6af7;--accent2:#fb923c;--accent3:#34d399;--cyan:#22d3ee;
   --text:#e2e2f0;--muted:#70708a;--muted2:#9898b8;
   --done:#34d399;--rev:#f87171;--warn:#fb923c;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
 .orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;}
-.o1{width:500px;height:500px;background:#7c6af714;top:-150px;right:-150px;}
-.o2{width:350px;height:350px;background:#34d39908;bottom:100px;left:-100px;}
-
+.orb1{width:500px;height:500px;background:#7c6af714;top:-150px;right:-150px;}
+.orb2{width:350px;height:350px;background:#34d39908;bottom:100px;left:-100px;}
 .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:36px 18px 100px;}
 
-header{margin-bottom:28px;}
-.tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);border:1px solid #7c6af730;padding:4px 12px;border-radius:3px;margin-bottom:14px;}
-h1{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;}
+/* HEADER */
+header{margin-bottom:32px;}
+.tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);border:1px solid #7c6af730;padding:4px 12px;border-radius:3px;margin-bottom:16px;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;}
 h1 em{color:var(--accent);font-style:normal;}
-.subtitle{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.7;}
+.subtitle{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.7;}
 
 /* TABS */
-.tabs{display:flex;gap:4px;background:var(--s2);border:1px solid var(--b2);border-radius:10px;padding:5px;margin-bottom:24px;position:sticky;top:10px;z-index:100;backdrop-filter:blur(20px);}
-.tab{flex:1;padding:9px 4px;background:transparent;border:none;border-radius:7px;color:var(--muted);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;}
+.tabs{display:flex;gap:4px;background:var(--s2);border:1px solid var(--b2);border-radius:10px;padding:5px;margin-bottom:28px;position:sticky;top:10px;z-index:100;backdrop-filter:blur(20px);}
+.tab{flex:1;padding:9px 6px;background:transparent;border:none;border-radius:7px;color:var(--muted);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;}
 .tab:hover{color:var(--text);background:var(--b1);}
 .tab.active{background:var(--s3);color:var(--accent);border:1px solid #7c6af728;}
 .page{display:none;}
 .page.active{display:block;animation:fadeUp .3s ease;}
 
-/* FILA REVISÃO */
-.revq{background:linear-gradient(135deg,#f8717108,#f8717104);border:1px solid #f8717128;border-radius:10px;padding:18px;margin-bottom:20px;display:none;}
-.revq.on{display:block;animation:fadeUp .3s ease;}
-.revq-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--rev);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.revq-items{display:flex;flex-direction:column;gap:5px;}
-.revq-item{background:var(--s2);border:1px solid #f8717118;border-radius:6px;padding:9px 13px;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.revq-name{color:var(--muted2);line-height:1.4;}
-.revq-name strong{display:block;color:var(--text);font-weight:500;margin-bottom:1px;}
-.revq-clr{background:none;border:1px solid #f8717128;color:var(--rev);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .2s;white-space:nowrap;flex-shrink:0;}
-.revq-clr:hover{background:#f8717115;}
+/* FILA DE REVISÃO */
+.rev-queue{background:linear-gradient(135deg,#f8717108,#f8717104);border:1px solid #f8717128;border-radius:10px;padding:20px;margin-bottom:24px;display:none;}
+.rev-queue.visible{display:block;animation:fadeUp .3s ease;}
+.rev-queue-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--rev);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.rev-items{display:flex;flex-direction:column;gap:6px;}
+.rev-item{background:var(--s2);border:1px solid #f8717120;border-radius:6px;padding:10px 14px;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.rev-item-name{color:var(--muted2);line-height:1.4;}
+.rev-item-name strong{display:block;color:var(--text);font-weight:500;margin-bottom:2px;}
+.rev-item-clear{background:none;border:1px solid #f8717130;color:var(--rev);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .2s;white-space:nowrap;}
+.rev-item-clear:hover{background:#f8717115;}
 
 /* PROGRESSO */
-.prog{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
-.prog-circ{position:relative;flex-shrink:0;}
-.prog-circ svg{transform:rotate(-90deg);}
-.prog-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--accent);}
+.prog-banner{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:18px 22px;margin-bottom:24px;display:flex;align-items:center;gap:18px;}
+.prog-circle{position:relative;flex-shrink:0;}
+.prog-circle svg{transform:rotate(-90deg);}
+.prog-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--accent);}
 .prog-info{flex:1;}
-.prog-info h3{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px;}
-.prog-info p{font-size:11px;color:var(--muted);line-height:1.5;}
-.prog-bar-w{height:3px;background:var(--b2);border-radius:4px;margin-top:7px;overflow:hidden;}
-.prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--a4));border-radius:4px;transition:width .5s ease;}
+.prog-info h3{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;}
+.prog-info p{font-size:11px;color:var(--muted);line-height:1.6;}
+.prog-bar-wrap{height:3px;background:var(--b2);border-radius:4px;margin-top:8px;overflow:hidden;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:4px;transition:width .5s ease;}
 
-.slabel{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+/* SECTION LABEL */
+.slabel{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
 .slabel::after{content:'';flex:1;height:1px;background:var(--b2);}
 
 /* MÓDULO */
-.mod{background:var(--s1);border:1px solid var(--b2);border-radius:10px;margin-bottom:7px;overflow:hidden;transition:border-color .3s;}
-.mod.done{border-color:#34d39920;}
-.mod.cur{border-color:#7c6af735;}
+.mod{background:var(--s1);border:1px solid var(--b2);border-radius:10px;margin-bottom:8px;overflow:hidden;transition:border-color .3s;}
+.mod.done{border-color:#34d39922;}
+.mod.active{border-color:#7c6af738;}
 .mod.skip{opacity:.42;}
 .mod.locked{opacity:.55;}
-.mod-hdr{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;position:relative;}
+.mod-hdr{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;user-select:none;position:relative;}
 .mod-hdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:10px 0 0 10px;background:transparent;transition:background .3s;}
 .mod.done .mod-hdr::before{background:var(--done);}
-.mod.cur .mod-hdr::before{background:var(--accent);}
+.mod.active .mod-hdr::before{background:var(--accent);}
 .mod-num{text-align:center;}
-.mod-num .n{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;display:block;line-height:1;color:var(--muted);transition:color .3s;}
+.mod-num .n{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;display:block;line-height:1;color:var(--muted);transition:color .3s;}
 .mod-num small{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
 .mod.done .n{color:var(--done);}
-.mod.cur .n{color:var(--accent);}
-.mod-inf{}
-.mod-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:2px;}
-.mod-sub{font-size:10px;color:var(--muted);line-height:1.5;}
-.mod-right{display:flex;align-items:center;gap:7px;}
-.badge{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;white-space:nowrap;}
-.b-done{background:#34d39910;color:var(--done);border:1px solid #34d39925;}
-.b-cur{background:#7c6af710;color:var(--accent);border:1px solid #7c6af728;animation:glow 2s ease infinite;}
-.b-next{background:#fb923c10;color:var(--warn);border:1px solid #fb923c25;}
+.mod.active .n{color:var(--accent);}
+.mod-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:3px;}
+.mod-sub{font-size:11px;color:var(--muted);line-height:1.5;}
+.mod-right{display:flex;align-items:center;gap:8px;}
+.badge{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:3px;white-space:nowrap;}
+.b-done{background:#34d39912;color:var(--done);border:1px solid #34d39928;}
+.b-active{background:#7c6af712;color:var(--accent);border:1px solid #7c6af730;animation:pulse 2s ease infinite;}
+.b-next{background:#fb923c10;color:var(--warn);border:1px solid #fb923c28;}
 .b-skip{background:var(--b1);color:var(--muted);border:1px solid var(--b2);}
 .b-lock{background:var(--b1);color:var(--muted);border:1px solid var(--b1);}
-.chev{color:var(--muted);font-size:10px;transition:transform .2s;}
-.mod.open>.mod-hdr .chev{transform:rotate(180deg);}
-.mod-body{display:none;padding:0 16px 14px;border-top:1px solid var(--b1);}
+.chevron{color:var(--muted);font-size:11px;transition:transform .2s;flex-shrink:0;}
+.mod.open>.mod-hdr .chevron{transform:rotate(180deg);}
+.mod-body{display:none;padding:0 18px 16px;border-top:1px solid var(--b1);}
 .mod.open>.mod-body{display:block;}
 
-/* SUBPASTA GRANDE */
-.sf{margin-top:12px;border:1px solid var(--b2);border-radius:8px;overflow:hidden;}
-.sf-hdr{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;user-select:none;background:var(--s2);transition:background .2s;}
-.sf-hdr:hover{background:var(--s3);}
-.sf-icon{font-size:13px;}
-.sf-label{font-size:11px;font-weight:500;color:var(--a4);letter-spacing:.05em;flex:1;}
-.sf-meta{font-size:10px;color:var(--muted);}
-.sf-chev{color:var(--muted);font-size:10px;transition:transform .2s;}
-.sf.open>.sf-hdr .sf-chev{transform:rotate(180deg);}
-.sf-body{display:none;padding:10px 14px 14px;}
-.sf.open>.sf-body{display:block;}
+/* SUBPASTA PRINCIPAL */
+.sf-main{margin-top:14px;border:1px solid var(--b2);border-radius:8px;overflow:hidden;}
+.sf-main-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;background:var(--s2);user-select:none;gap:10px;}
+.sf-main-hdr:hover{background:var(--s3);}
+.sf-main-title{font-size:12px;font-weight:600;font-family:'Syne',sans-serif;color:var(--cyan);display:flex;align-items:center;gap:6px;}
+.sf-main-meta{font-size:10px;color:var(--muted);white-space:nowrap;}
+.sf-main-body{display:none;padding:12px;}
+.sf-main.open .sf-main-body{display:block;}
+.sf-main.open .sf-main-hdr .chevron{transform:rotate(180deg);}
 
-/* PASTA INTERNA */
-.pf{margin-top:8px;border:1px solid var(--b1);border-radius:6px;overflow:hidden;}
-.pf-hdr{display:flex;align-items:center;gap:7px;padding:7px 12px;cursor:pointer;user-select:none;background:#ffffff03;transition:background .2s;}
-.pf-hdr:hover{background:var(--b1);}
-.pf-lbl{font-size:10px;color:var(--muted2);letter-spacing:.08em;flex:1;}
-.pf-count{font-size:9px;color:var(--muted);background:var(--b2);padding:2px 7px;border-radius:10px;}
-.pf-chev{color:var(--muted);font-size:9px;transition:transform .2s;}
-.pf.open>.pf-hdr .pf-chev{transform:rotate(180deg);}
-.pf-body{display:none;padding:8px 10px 10px;}
-.pf.open>.pf-body{display:block;}
+/* SUBPASTA INTERNA */
+.sf-inner{margin-bottom:8px;border:1px solid var(--b1);border-radius:6px;overflow:hidden;}
+.sf-inner-hdr{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;cursor:pointer;background:var(--s3);user-select:none;}
+.sf-inner-hdr:hover{background:var(--s4);}
+.sf-inner-title{font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:6px;}
+.sf-inner-meta{font-size:10px;color:var(--muted);white-space:nowrap;}
+.sf-inner-body{display:none;padding:8px;}
+.sf-inner.open .sf-inner-body{display:block;}
+.sf-inner.open .sf-inner-hdr .chevron{transform:rotate(180deg);}
 
-/* VÍDEOS */
-.vids{display:flex;flex-direction:column;gap:4px;}
-.vid{display:flex;align-items:center;gap:8px;padding:9px 11px;background:var(--s2);border:1px solid var(--b1);border-radius:6px;transition:border-color .2s;cursor:default;}
+/* VÍDEO */
+.videos{display:flex;flex-direction:column;gap:4px;}
+.vid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 12px;background:var(--s2);border:1px solid var(--b1);border-radius:6px;transition:border-color .2s;}
 .vid:hover{border-color:var(--b3);}
-.vid.vd{background:#34d39906;border-color:#34d39916;}
-.vid.vr{background:#f8717106;border-color:#f8717118;}
-.vid-title{font-size:11px;color:var(--muted2);line-height:1.3;flex:1;transition:color .2s;}
-.vid.vd .vid-title{color:var(--muted);text-decoration:line-through;}
-.vid.vr .vid-title{color:var(--rev);}
-.vbtns{display:flex;gap:3px;flex-shrink:0;}
+.vid.v-done{background:#34d39906;border-color:#34d39918;}
+.vid.v-rev{background:#f8717106;border-color:#f8717120;}
+.vid-title{font-size:11px;color:var(--muted2);line-height:1.4;}
+.vid.v-done .vid-title{color:var(--muted);text-decoration:line-through;}
+.vid.v-rev .vid-title{color:var(--rev);}
+.vid-actions{display:flex;gap:4px;flex-shrink:0;}
 .vbtn{width:26px;height:26px;border-radius:5px;border:1px solid var(--b2);background:transparent;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
-.vbtn:hover{border-color:var(--b4);transform:scale(1.1);}
-.vbtn.ad{background:#34d39918;border-color:#34d39935;}
-.vbtn.ar{background:#f8717118;border-color:#f8717135;}
+.vbtn:hover{border-color:var(--b4);transform:scale(1.08);}
+.vbtn.active-done{background:#34d39918;border-color:#34d39938;}
+.vbtn.active-rev{background:#f8717118;border-color:#f8717138;}
 
-/* NOTA */
-.note{margin-top:10px;padding:9px 12px;background:#7c6af708;border:1px solid #7c6af718;border-radius:6px;font-size:11px;color:var(--muted);line-height:1.7;}
-.note strong{color:var(--a3);font-weight:500;}
+/* QUIZ INLINE (por pasta) */
+.quiz-inline{margin-top:10px;border:1px solid #7c6af728;border-radius:8px;overflow:hidden;}
+.quiz-inline-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#7c6af710;cursor:pointer;user-select:none;}
+.quiz-inline-hdr:hover{background:#7c6af718;}
+.quiz-inline-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px;}
+.quiz-inline-locked{font-size:10px;color:var(--muted);padding:4px 8px;background:var(--b1);border-radius:3px;border:1px solid var(--b2);}
+.quiz-inline-body{display:none;padding:12px;}
+.quiz-inline.unlocked.open .quiz-inline-body{display:block;}
+.quiz-inline.unlocked .quiz-inline-hdr{cursor:pointer;}
+.quiz-inline.locked .quiz-inline-hdr{cursor:default;opacity:.6;}
 
-/* QUIZ INLINE */
-.quiz-inline{margin-top:12px;}
-.quiz-locked{background:var(--s2);border:1px solid var(--b2);border-radius:8px;padding:14px 16px;display:flex;align-items:center;gap:12px;}
-.quiz-locked-icon{font-size:20px;flex-shrink:0;}
-.quiz-locked-info{}
-.quiz-locked-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:3px;color:var(--muted2);}
-.quiz-locked-desc{font-size:10px;color:var(--muted);line-height:1.6;}
-.quiz-unlocked{background:var(--s2);border:1px solid #7c6af728;border-radius:8px;overflow:hidden;}
-.quiz-unlocked-hdr{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;background:#7c6af708;}
-.quiz-unlocked-hdr:hover{background:#7c6af710;}
-.quiz-ul-icon{font-size:16px;}
-.quiz-ul-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent);flex:1;}
-.quiz-ul-chev{color:var(--muted);font-size:10px;transition:transform .2s;}
-.quiz-qs.open .quiz-ul-chev{transform:rotate(180deg);}
-.quiz-body{display:none;padding:12px 16px 16px;border-top:1px solid #7c6af718;}
-.quiz-qs.open .quiz-body{display:block;}
+/* QUESTÃO */
+.q-card{background:var(--s1);border:1px solid var(--b2);border-radius:8px;padding:14px;margin-bottom:8px;transition:border-color .3s;}
+.q-card.correct{border-color:#34d39930;background:#34d39906;}
+.q-card.wrong{border-color:#f8717130;background:#f8717106;}
+.q-num{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.q-text{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;line-height:1.5;margin-bottom:10px;}
+.q-opts{display:flex;flex-direction:column;gap:5px;}
+.q-opt{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;background:var(--s2);border:1px solid var(--b1);border-radius:6px;cursor:pointer;transition:all .2s;font-size:11px;color:var(--muted2);line-height:1.5;}
+.q-opt:hover:not(.locked){border-color:var(--b3);color:var(--text);}
+.q-opt.selected{border-color:var(--accent);color:var(--accent);background:#7c6af710;}
+.q-opt.correct-opt{border-color:var(--done);color:var(--done);background:#34d39910;}
+.q-opt.wrong-opt{border-color:var(--rev);color:var(--rev);background:#f8717110;}
+.q-opt.locked{cursor:default;}
+.q-marker{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--b3);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px;transition:all .2s;}
+.q-opt.selected .q-marker{border-color:var(--accent);background:var(--accent);color:#080810;}
+.q-opt.correct-opt .q-marker{border-color:var(--done);background:var(--done);color:#080810;}
+.q-opt.wrong-opt .q-marker{border-color:var(--rev);background:var(--rev);color:#080810;}
+.q-feedback{margin-top:8px;padding:7px 11px;border-radius:5px;font-size:11px;display:none;line-height:1.6;}
+.q-feedback.show{display:block;}
+.q-feedback.ok{background:#34d39910;border:1px solid #34d39928;color:var(--done);}
+.q-feedback.nok{background:#f8717110;border:1px solid #f8717128;color:var(--rev);}
 
-/* PERGUNTAS */
-.qcard{background:var(--s1);border:1px solid var(--b2);border-radius:8px;padding:14px;margin-bottom:8px;}
-.qcard.qok{border-color:#34d39928;background:#34d39905;}
-.qcard.qnok{border-color:#f8717128;background:#f8717105;}
-.qnum{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
-.qtxt{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;line-height:1.5;margin-bottom:10px;}
-.qopts{display:flex;flex-direction:column;gap:5px;}
-.qopt{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;background:var(--s2);border:1px solid var(--b1);border-radius:6px;cursor:pointer;transition:all .2s;font-size:11px;color:var(--muted2);line-height:1.4;}
-.qopt:hover:not(.qlocked){border-color:var(--b3);color:var(--text);}
-.qopt.qsel{border-color:var(--accent);color:var(--accent);background:#7c6af710;}
-.qopt.qcorr{border-color:var(--done);color:var(--done);background:#34d39910;}
-.qopt.qwrong{border-color:var(--rev);color:var(--rev);background:#f8717110;}
-.qopt.qlocked{cursor:default;}
-.qmark{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--b3);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px;transition:all .2s;}
-.qopt.qsel .qmark{border-color:var(--accent);background:var(--accent);color:#080810;}
-.qopt.qcorr .qmark{border-color:var(--done);background:var(--done);color:#080810;}
-.qopt.qwrong .qmark{border-color:var(--rev);background:var(--rev);color:#080810;}
-.qfb{margin-top:8px;padding:7px 10px;border-radius:5px;font-size:10px;display:none;line-height:1.5;}
-.qfb.show{display:block;}
-.qfb.ok{background:#34d39910;border:1px solid #34d39925;color:var(--done);}
-.qfb.nok{background:#f8717110;border:1px solid #f8717125;color:var(--rev);}
-.quiz-acts{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
-.qbtn{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;}
-.qbp{background:var(--accent);color:#080810;}
-.qbp:hover{opacity:.85;}
-.qbs{background:var(--s3);color:var(--muted2);border:1px solid var(--b2);}
-.qbs:hover{border-color:var(--b4);color:var(--text);}
-.qresult{background:var(--s2);border:1px solid var(--b2);border-radius:8px;padding:18px;margin-top:12px;display:none;text-align:center;}
-.qresult.show{display:block;animation:fadeUp .3s ease;}
-.qr-score{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);line-height:1;}
-.qr-lbl{font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:14px;}
-.qr-stats{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
+.quiz-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.qbtn{padding:9px 18px;border-radius:7px;border:none;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;}
+.qbtn-p{background:var(--accent);color:#080810;}
+.qbtn-p:hover{opacity:.85;}
+.qbtn-s{background:var(--s3);color:var(--muted2);border:1px solid var(--b2);}
+.qbtn-s:hover{border-color:var(--b4);color:var(--text);}
+
+.quiz-result{background:var(--s2);border:1px solid var(--b2);border-radius:8px;padding:18px;margin-top:12px;display:none;text-align:center;}
+.quiz-result.show{display:block;animation:fadeUp .4s ease;}
+.qr-score{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--accent);line-height:1;}
+.qr-label{font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:16px;}
+.qr-row{display:flex;gap:10px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
 .qr-stat{background:var(--s3);border:1px solid var(--b2);border-radius:6px;padding:8px 14px;text-align:center;}
 .qr-stat .n{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;}
-.qr-stat .l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:1px;}
+.qr-stat .l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
 .qr-stat.ok .n{color:var(--done);}
 .qr-stat.nok .n{color:var(--rev);}
-.qr-missed-title{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;text-align:left;}
-.qr-miss-item{font-size:10px;color:var(--muted2);padding:7px 10px;background:var(--s3);border:1px solid #f8717118;border-radius:5px;margin-bottom:4px;line-height:1.5;text-align:left;}
+.qr-missed-title{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;text-align:left;}
+.qr-missed-item{font-size:11px;color:var(--muted2);padding:7px 11px;background:var(--s3);border:1px solid #f8717118;border-radius:5px;margin-bottom:4px;line-height:1.5;text-align:left;}
 
-/* PROJETO */
-.proj{margin-top:10px;padding:13px 15px;background:var(--s3);border:1px solid var(--b3);border-radius:8px;}
-.proj-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:7px;}
-.proj-desc{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:10px;}
-.proj-chk{display:flex;align-items:center;gap:9px;cursor:pointer;}
-.proj-cb{width:17px;height:17px;border:1.5px solid var(--b3);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
-.proj-chk.done .proj-cb{background:var(--done);border-color:var(--done);}
-.proj-cbi{font-size:10px;color:#080810;opacity:0;transition:opacity .2s;}
-.proj-chk.done .proj-cbi{opacity:1;}
-.proj-lbl{font-size:11px;color:var(--muted2);}
-.proj-chk.done .proj-lbl{color:var(--done);text-decoration:line-through;}
+/* PROJETO / DESAFIO */
+.proj-card{margin-top:10px;padding:14px 16px;background:var(--s3);border:1px solid var(--b3);border-radius:8px;}
+.proj-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:6px;}
+.proj-desc{font-size:11px;color:var(--muted);line-height:1.7;}
+.proj-check{margin-top:12px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.proj-cb{width:18px;height:18px;border:1.5px solid var(--b3);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.proj-check.checked .proj-cb{background:var(--done);border-color:var(--done);}
+.proj-cb-inner{font-size:11px;color:#080810;opacity:0;transition:opacity .2s;}
+.proj-check.checked .proj-cb-inner{opacity:1;}
+.proj-check-label{font-size:11px;color:var(--muted2);}
+.proj-check.checked .proj-check-label{color:var(--done);text-decoration:line-through;}
+
+.mod-note{margin-top:10px;padding:10px 13px;background:#7c6af708;border:1px solid #7c6af720;border-radius:6px;font-size:11px;color:var(--muted);line-height:1.7;}
+.mod-note strong{color:var(--accent3);font-weight:500;}
 
 /* GUIA */
-.guide-hero{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden;}
-.guide-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--a4),var(--a3));}
-.guide-hero h2{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:7px;}
-.guide-hero p{font-size:11px;color:var(--muted2);line-height:1.8;}
-.audio-card{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:16px;margin-bottom:18px;}
-.audio-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-.audio-lbl::before{content:'🔊';font-size:12px;}
-.audio-ctrl{display:flex;align-items:center;gap:10px;}
-.play-btn{width:38px;height:38px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:transform .15s;flex-shrink:0;}
+.guide-hero{background:var(--s1);border:1px solid var(--b2);border-radius:12px;padding:24px;margin-bottom:20px;position:relative;overflow:hidden;}
+.guide-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--cyan),var(--accent3));}
+.guide-hero h2{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:8px;}
+.guide-hero p{font-size:12px;color:var(--muted2);line-height:1.8;}
+.audio-card{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:18px;margin-bottom:20px;}
+.audio-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.audio-ctrl{display:flex;align-items:center;gap:12px;}
+.play-btn{width:42px;height:42px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .15s;flex-shrink:0;}
 .play-btn:hover{transform:scale(1.08);}
-.wform{flex:1;display:flex;align-items:center;gap:2px;height:30px;}
-.wb{flex:1;border-radius:2px;background:var(--b3);}
-.audio-ctrl.playing .wb{background:var(--accent);animation:wave 1s ease-in-out infinite;}
-.wb:nth-child(2n){animation-delay:.1s;}.wb:nth-child(3n){animation-delay:.2s;}.wb:nth-child(4n){animation-delay:.3s;}
-.atime{font-size:10px;color:var(--muted);min-width:38px;text-align:right;}
-.asel{margin-top:10px;display:flex;gap:4px;flex-wrap:wrap;}
-.abtn{font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:4px;border:1px solid var(--b2);background:transparent;color:var(--muted2);cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .2s;}
-.abtn:hover,.abtn.on{border-color:var(--accent);color:var(--accent);background:#7c6af710;}
-.steps{display:flex;flex-direction:column;gap:8px;}
-.step{display:grid;grid-template-columns:36px 1fr;gap:12px;background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:14px;}
-.sn{width:36px;height:36px;border-radius:6px;background:var(--s3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--accent);flex-shrink:0;}
-.sb h3{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:5px;}
-.sb p{font-size:11px;color:var(--muted2);line-height:1.8;}
-.sb p strong{color:var(--text);font-weight:400;}
-.ex{margin-top:7px;padding:8px 11px;background:var(--s2);border:1px solid var(--b2);border-left:3px solid var(--accent);border-radius:4px;font-size:10px;color:var(--muted2);line-height:1.7;}
-.ex strong{color:var(--a3);}
-.leg{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:16px;margin-bottom:18px;}
-.leg h3{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:10px;color:var(--muted2);}
-.leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-.leg-item{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted2);}
-.ldot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+.waveform{flex:1;display:flex;align-items:center;gap:2px;height:34px;}
+.wbar{flex:1;border-radius:2px;background:var(--b3);transition:background .3s;}
+.audio-ctrl.playing .wbar{background:var(--accent);animation:wave 1s ease-in-out infinite;}
+.wbar:nth-child(2n){animation-delay:.1s;}.wbar:nth-child(3n){animation-delay:.2s;}.wbar:nth-child(4n){animation-delay:.3s;}
+.audio-time{font-size:11px;color:var(--muted);min-width:44px;text-align:right;}
+.audio-sel{margin-top:12px;display:flex;gap:5px;flex-wrap:wrap;}
+.abtn{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;border:1px solid var(--b2);background:transparent;color:var(--muted2);cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .2s;}
+.abtn:hover,.abtn.active{border-color:var(--accent);color:var(--accent);background:#7c6af710;}
+.steps{display:flex;flex-direction:column;gap:10px;}
+.step{display:grid;grid-template-columns:38px 1fr;gap:14px;background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:16px;}
+.step-n{width:38px;height:38px;border-radius:7px;background:var(--s3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--accent);flex-shrink:0;}
+.step-b h3{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:6px;}
+.step-b p{font-size:11px;color:var(--muted2);line-height:1.8;}
+.step-b p strong{color:var(--text);font-weight:400;}
+.example{margin-top:8px;padding:9px 12px;background:var(--s2);border:1px solid var(--b2);border-left:3px solid var(--accent);border-radius:4px;font-size:10px;color:var(--muted2);line-height:1.7;}
+.legend{background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:18px;margin-bottom:20px;}
+.legend h3{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:12px;color:var(--muted2);}
+.legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted2);}
+.ldot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-@keyframes glow{0%,100%{box-shadow:none;}50%{box-shadow:0 0 0 3px #7c6af718;}}
-@keyframes wave{0%,100%{height:25%;}50%{height:90%;}}
-@media(max-width:560px){.mod-hdr{grid-template-columns:40px 1fr;}.mod-right .badge{display:none;}.leg-grid{grid-template-columns:1fr;}}
+@keyframes pulse{0%,100%{box-shadow:none;}50%{box-shadow:0 0 0 3px #7c6af718;}}
+@keyframes wave{0%,100%{height:30%;}50%{height:90%;}}
+@media(max-width:560px){.mod-hdr{grid-template-columns:40px 1fr;}.mod-right .badge{display:none;}.legend-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
 <div class="wrap">
-
 <header>
   <div class="tag">Rocketseat · Full Stack · 2026</div>
   <h1>Plano de Estudos<br><em>Lira</em></h1>
-  <p class="subtitle">v4 · collapse em subpastas · quiz por seção · fila de revisão automática</p>
+  <p class="subtitle">v4 · collapse em subpastas · quiz por pasta · fila de revisão automática · quiz final N03</p>
 </header>
 
 <div class="tabs">
   <button class="tab active" onclick="showPage('plano',this)">📋 Plano</button>
-  <button class="tab" onclick="showPage('quiz',this)">🏆 Quiz Final N03</button>
+  <button class="tab" onclick="showPage('quizfinal',this)">🏆 Quiz Final N03</button>
   <button class="tab" onclick="showPage('guia',this)">🧭 Como Seguir</button>
 </div>
 
 <!-- ===== PLANO ===== -->
 <div class="page active" id="page-plano">
 
-  <div class="revq" id="revQ">
-    <div class="revq-title"><span>🔴</span> Fila de Revisão <span id="revCount" style="font-size:11px;font-weight:400;color:var(--muted);margin-left:4px;"></span></div>
-    <div class="revq-items" id="revItems"></div>
+  <div class="rev-queue" id="revQueue">
+    <div class="rev-queue-title"><span>🔴</span> Fila de Revisão</div>
+    <div class="rev-items" id="revItems"></div>
   </div>
 
-  <div class="prog">
-    <div class="prog-circ">
-      <svg width="56" height="56" viewBox="0 0 56 56">
-        <circle cx="28" cy="28" r="22" fill="none" stroke="#ffffff07" stroke-width="5"/>
-        <circle id="pCirc" cx="28" cy="28" r="22" fill="none" stroke="#7c6af8" stroke-width="5"
-          stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke-linecap="round"
+  <div class="prog-banner">
+    <div class="prog-circle">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="24" fill="none" stroke="#ffffff08" stroke-width="5"/>
+        <circle id="progCircle" cx="30" cy="30" r="24" fill="none" stroke="#7c6af8" stroke-width="5"
+          stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"
           style="transition:stroke-dashoffset .5s ease"/>
       </svg>
-      <div class="prog-pct"><span id="pPct">0%</span></div>
+      <div class="prog-pct"><span id="progPct">0%</span></div>
     </div>
     <div class="prog-info">
-      <h3 id="pTitle">Vamos começar!</h3>
-      <p id="pDesc">N01 e N02 feitos. Próximo: N03 — HTML e CSS.</p>
-      <div class="prog-bar-w"><div class="prog-bar" id="pBar" style="width:0%"></div></div>
+      <h3 id="progTitle">Vamos começar!</h3>
+      <p id="progDesc">N01 e N02 feitos. Agora: N03 — HTML e CSS.</p>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="progBar" style="width:0%"></div></div>
     </div>
   </div>
 
   <div class="slabel">Módulos da formação</div>
 
   <!-- N01 -->
-  <div class="mod done" id="m01">
-    <div class="mod-hdr" onclick="toggleEl('m01')">
+  <div class="mod done" id="mod01">
+    <div class="mod-hdr" onclick="toggleMod('mod01')">
       <div class="mod-num"><span class="n">01</span><small>nível</small></div>
-      <div class="mod-inf"><div class="mod-title">Fundamentos da Programação Web e Setup</div><div class="mod-sub">Contextualização geral · sem revisão necessária</div></div>
-      <div class="mod-right"><span class="badge b-done">✓ Feito</span><span class="chev">▾</span></div>
+      <div><div class="mod-title">Fundamentos da Programação Web e Setup</div><div class="mod-sub">Contextualização geral · sem revisão necessária</div></div>
+      <div class="mod-right"><span class="badge b-done">✓ Feito</span><span class="chevron">▾</span></div>
     </div>
-    <div class="mod-body"><div class="note">✅ Módulo introdutório concluído. <strong>Sem revisão necessária</strong> — era só contexto geral.</div></div>
+    <div class="mod-body">
+      <div class="mod-note">✅ Módulo introdutório concluído. <strong>Sem revisão necessária</strong> — era só contexto geral.</div>
+    </div>
   </div>
 
   <!-- N02 -->
-  <div class="mod done" id="m02">
-    <div class="mod-hdr" onclick="toggleEl('m02')">
+  <div class="mod done" id="mod02">
+    <div class="mod-hdr" onclick="toggleMod('mod02')">
       <div class="mod-num"><span class="n">02</span><small>nível</small></div>
-      <div class="mod-inf"><div class="mod-title">Git e GitHub</div><div class="mod-sub">Concluído · revisão prática no Projeto Página de Receita</div></div>
-      <div class="mod-right"><span class="badge b-done">✓ Feito</span><span class="chev">▾</span></div>
+      <div><div class="mod-title">Git e GitHub</div><div class="mod-sub">Concluído · revisão prática no Projeto Página de Receita</div></div>
+      <div class="mod-right"><span class="badge b-done">✓ Feito</span><span class="chevron">▾</span></div>
     </div>
-    <div class="mod-body"><div class="note">🔁 <strong>Revisão encaixada:</strong> quando publicar o Projeto Página de Receita no GitHub, é sua revisão prática do Git.</div></div>
+    <div class="mod-body">
+      <div class="mod-note">🔁 <strong>Revisão encaixada:</strong> quando publicar o Projeto Página de Receita no GitHub, é sua revisão prática do Git.</div>
+    </div>
   </div>
 
   <!-- N03 -->
-  <div class="mod cur open" id="m03">
-    <div class="mod-hdr" onclick="toggleEl('m03')">
+  <div class="mod active open" id="mod03">
+    <div class="mod-hdr" onclick="toggleMod('mod03')">
       <div class="mod-num"><span class="n">03</span><small>nível</small></div>
-      <div class="mod-inf"><div class="mod-title">Fundamentos do HTML e CSS</div><div class="mod-sub">Em andamento · clique nas subpastas para expandir</div></div>
-      <div class="mod-right"><span class="badge b-cur">▶ Agora</span><span class="chev">▾</span></div>
+      <div><div class="mod-title">Fundamentos do HTML e CSS</div><div class="mod-sub">Em andamento · clique nas subpastas para expandir</div></div>
+      <div class="mod-right"><span class="badge b-active">▶ Agora</span><span class="chevron">▾</span></div>
     </div>
     <div class="mod-body">
 
-      <!-- ===== SUBPASTA 01: HTML ===== -->
-      <div class="sf" id="sf01">
-        <div class="sf-hdr" onclick="toggleEl('sf01')">
-          <span class="sf-icon">📁</span>
-          <span class="sf-lbl">01. Fundamentos do HTML e do CSS</span>
-          <span class="sf-meta" id="sf01-meta">0 vídeos</span>
-          <span class="sf-chev">▾</span>
+      <!-- SF01: HTML -->
+      <div class="sf-main" id="sfm01">
+        <div class="sf-main-hdr" onclick="toggleSfMain('sfm01')">
+          <div class="sf-main-title">📁 <span>01. Fundamentos do HTML e do CSS</span></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="sf-main-meta" id="sfm01-meta">0 vídeos assistidos</span>
+            <span class="chevron">▾</span>
+          </div>
         </div>
-        <div class="sf-body">
+        <div class="sf-main-body">
 
-          <!-- 01. Primeiros Passos -->
-          <div class="pf" id="pf0101">
-            <div class="pf-hdr" onclick="toggleEl('pf0101')">
-              <span style="font-size:11px">📂</span>
-              <span class="pf-lbl">01. Primeiros passos</span>
-              <span class="pf-count" id="cnt0101">0/7</span>
-              <span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0101">
-                <div class="vid" id="v010101"><div class="vid-title">O que é HTML</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010101','d')">✅</button><button class="vbtn" onclick="sv(event,'v010101','r')">🔴</button></div></div>
-                <div class="vid" id="v010102"><div class="vid-title">Comentários no HTML</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010102','d')">✅</button><button class="vbtn" onclick="sv(event,'v010102','r')">🔴</button></div></div>
-                <div class="vid" id="v010103"><div class="vid-title">Anatomia das Tags</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010103','d')">✅</button><button class="vbtn" onclick="sv(event,'v010103','r')">🔴</button></div></div>
-                <div class="vid" id="v010104"><div class="vid-title">Espaços e quebras de linha</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010104','d')">✅</button><button class="vbtn" onclick="sv(event,'v010104','r')">🔴</button></div></div>
-                <div class="vid" id="v010105"><div class="vid-title">Fluxo HTML</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010105','d')">✅</button><button class="vbtn" onclick="sv(event,'v010105','r')">🔴</button></div></div>
-                <div class="vid" id="v010106"><div class="vid-title">Aninhamento de Tags</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010106','d')">✅</button><button class="vbtn" onclick="sv(event,'v010106','r')">🔴</button></div></div>
-                <div class="vid" id="v010107"><div class="vid-title">Caracteres reservados</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010107','d')">✅</button><button class="vbtn" onclick="sv(event,'v010107','r')">🔴</button></div></div>
+          <!-- 01. Primeiros passos -->
+          <div class="sf-inner" id="sfi-pp">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-pp')">
+              <div class="sf-inner-title">📂 01. Primeiros passos</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sf-inner-meta" id="sfi-pp-meta">0/7</span>
+                <span class="chevron">▾</span>
               </div>
-              <div class="quiz-inline" id="qi0101"><!-- quiz injetado --></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-pp-01"><div class="vid-title">O que é HTML</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-pp-02"><div class="vid-title">Comentários no HTML</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-pp-03"><div class="vid-title">Anatomia das Tags</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-pp-04"><div class="vid-title">Espaços e quebras de linha</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-pp-05"><div class="vid-title">Fluxo HTML</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-pp-06"><div class="vid-title">Aninhamento de Tags</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-pp-07"><div class="vid-title">Caracteres reservados</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-pp">
+                <div class="quiz-inline-hdr" onclick="toggleQi('qi-pp')">
+                  <div class="quiz-inline-title">🧠 Quiz — Primeiros Passos</div>
+                  <span class="quiz-inline-locked" id="qi-pp-lock">Conclua todos os vídeos para desbloquear</span>
+                </div>
+                <div class="quiz-inline-body" id="qi-pp-body"></div>
+              </div>
             </div>
           </div>
 
           <!-- 02. Atributos -->
-          <div class="pf" id="pf0102">
-            <div class="pf-hdr" onclick="toggleEl('pf0102')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">02. Atributos</span>
-              <span class="pf-count" id="cnt0102">0/7</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0102">
-                <div class="vid" id="v010201"><div class="vid-title">Atributos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010201','d')">✅</button><button class="vbtn" onclick="sv(event,'v010201','r')">🔴</button></div></div>
-                <div class="vid" id="v010202"><div class="vid-title">Atributos booleanos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010202','d')">✅</button><button class="vbtn" onclick="sv(event,'v010202','r')">🔴</button></div></div>
-                <div class="vid" id="v010203"><div class="vid-title">Atributos globais</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010203','d')">✅</button><button class="vbtn" onclick="sv(event,'v010203','r')">🔴</button></div></div>
-                <div class="vid" id="v010204"><div class="vid-title">Id</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010204','d')">✅</button><button class="vbtn" onclick="sv(event,'v010204','r')">🔴</button></div></div>
-                <div class="vid" id="v010205"><div class="vid-title">Class</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010205','d')">✅</button><button class="vbtn" onclick="sv(event,'v010205','r')">🔴</button></div></div>
-                <div class="vid" id="v010206"><div class="vid-title">Data-</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010206','d')">✅</button><button class="vbtn" onclick="sv(event,'v010206','r')">🔴</button></div></div>
-                <div class="vid" id="v010207"><div class="vid-title">Style</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010207','d')">✅</button><button class="vbtn" onclick="sv(event,'v010207','r')">🔴</button></div></div>
+          <div class="sf-inner" id="sfi-at">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-at')">
+              <div class="sf-inner-title">📂 02. Atributos</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sf-inner-meta" id="sfi-at-meta">0/7</span>
+                <span class="chevron">▾</span>
               </div>
-              <div class="quiz-inline" id="qi0102"></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-at-01"><div class="vid-title">Atributos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-at-02"><div class="vid-title">Atributos booleanos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-at-03"><div class="vid-title">Atributos globais</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-at-04"><div class="vid-title">Id</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-at-05"><div class="vid-title">Class</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-at-06"><div class="vid-title">Data-</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-at-07"><div class="vid-title">Style</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-at">
+                <div class="quiz-inline-hdr" onclick="toggleQi('qi-at')">
+                  <div class="quiz-inline-title">🧠 Quiz — Atributos</div>
+                  <span class="quiz-inline-locked" id="qi-at-lock">Conclua todos os vídeos para desbloquear</span>
+                </div>
+                <div class="quiz-inline-body" id="qi-at-body"></div>
+              </div>
             </div>
           </div>
 
           <!-- 03. Elementos de conteúdo -->
-          <div class="pf" id="pf0103">
-            <div class="pf-hdr" onclick="toggleEl('pf0103')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">03. Elementos de conteúdo</span>
-              <span class="pf-count" id="cnt0103">0/7</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0103">
-                <div class="vid" id="v010301"><div class="vid-title">Semântica</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010301','d')">✅</button><button class="vbtn" onclick="sv(event,'v010301','r')">🔴</button></div></div>
-                <div class="vid" id="v010302"><div class="vid-title">Títulos e parágrafos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010302','d')">✅</button><button class="vbtn" onclick="sv(event,'v010302','r')">🔴</button></div></div>
-                <div class="vid" id="v010303"><div class="vid-title">Formatação básica de textos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010303','d')">✅</button><button class="vbtn" onclick="sv(event,'v010303','r')">🔴</button></div></div>
-                <div class="vid" id="v010304"><div class="vid-title">Listas</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010304','d')">✅</button><button class="vbtn" onclick="sv(event,'v010304','r')">🔴</button></div></div>
-                <div class="vid" id="v010305"><div class="vid-title">Representação de código de computador</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010305','d')">✅</button><button class="vbtn" onclick="sv(event,'v010305','r')">🔴</button></div></div>
-                <div class="vid" id="v010306"><div class="vid-title">Hiperlink</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010306','d')">✅</button><button class="vbtn" onclick="sv(event,'v010306','r')">🔴</button></div></div>
-                <div class="vid" id="v010307"><div class="vid-title">Imagens</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010307','d')">✅</button><button class="vbtn" onclick="sv(event,'v010307','r')">🔴</button></div></div>
+          <div class="sf-inner" id="sfi-ec">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-ec')">
+              <div class="sf-inner-title">📂 03. Elementos de conteúdo</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sf-inner-meta" id="sfi-ec-meta">0/7</span>
+                <span class="chevron">▾</span>
               </div>
-              <div class="quiz-inline" id="qi0103"></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-ec-01"><div class="vid-title">Semântica</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ec-02"><div class="vid-title">Títulos e parágrafos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ec-03"><div class="vid-title">Formatação básica de textos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ec-04"><div class="vid-title">Listas</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ec-05"><div class="vid-title">Representação de código de computador</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ec-06"><div class="vid-title">Hiperlink</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ec-07"><div class="vid-title">Imagens</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-ec">
+                <div class="quiz-inline-hdr" onclick="toggleQi('qi-ec')">
+                  <div class="quiz-inline-title">🧠 Quiz — Elementos de Conteúdo</div>
+                  <span class="quiz-inline-locked" id="qi-ec-lock">Conclua todos os vídeos para desbloquear</span>
+                </div>
+                <div class="quiz-inline-body" id="qi-ec-body"></div>
+              </div>
             </div>
           </div>
 
           <!-- 04. Elementos Estruturais -->
-          <div class="pf" id="pf0104">
-            <div class="pf-hdr" onclick="toggleEl('pf0104')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">04. Elementos Estruturais</span>
-              <span class="pf-count" id="cnt0104">0/6</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0104">
-                <div class="vid" id="v010401"><div class="vid-title">Anatomia de um documento HTML</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010401','d')">✅</button><button class="vbtn" onclick="sv(event,'v010401','r')">🔴</button></div></div>
-                <div class="vid" id="v010402"><div class="vid-title">Desenhando uma página web</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010402','d')">✅</button><button class="vbtn" onclick="sv(event,'v010402','r')">🔴</button></div></div>
-                <div class="vid" id="v010403"><div class="vid-title">Tags Header, Main, Aside e Footer</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010403','d')">✅</button><button class="vbtn" onclick="sv(event,'v010403','r')">🔴</button></div></div>
-                <div class="vid" id="v010404"><div class="vid-title">Tags Nav, Section e Article</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010404','d')">✅</button><button class="vbtn" onclick="sv(event,'v010404','r')">🔴</button></div></div>
-                <div class="vid" id="v010405"><div class="vid-title">Tags genéricas Div e Span</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010405','d')">✅</button><button class="vbtn" onclick="sv(event,'v010405','r')">🔴</button></div></div>
-                <div class="vid" id="v010406"><div class="vid-title">Criando meu primeiro projeto</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010406','d')">✅</button><button class="vbtn" onclick="sv(event,'v010406','r')">🔴</button></div></div>
+          <div class="sf-inner" id="sfi-ee">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-ee')">
+              <div class="sf-inner-title">📂 04. Elementos Estruturais</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sf-inner-meta" id="sfi-ee-meta">0/6</span>
+                <span class="chevron">▾</span>
               </div>
-              <div class="quiz-inline" id="qi0104"></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-ee-01"><div class="vid-title">Anatomia de um documento HTML</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ee-02"><div class="vid-title">Desenhando uma página web</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ee-03"><div class="vid-title">Tags Header, Main, Aside e Footer</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ee-04"><div class="vid-title">Tags Nav, Section e Article</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ee-05"><div class="vid-title">Tags genéricas Div e Span</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ee-06"><div class="vid-title">Criando meu primeiro projeto</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-ee">
+                <div class="quiz-inline-hdr" onclick="toggleQi('qi-ee')">
+                  <div class="quiz-inline-title">🧠 Quiz — Elementos Estruturais</div>
+                  <span class="quiz-inline-locked" id="qi-ee-lock">Conclua todos os vídeos para desbloquear</span>
+                </div>
+                <div class="quiz-inline-body" id="qi-ee-body"></div>
+              </div>
             </div>
           </div>
 
           <!-- 05. Caminhos -->
-          <div class="pf" id="pf0105">
-            <div class="pf-hdr" onclick="toggleEl('pf0105')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">05. Caminhos absolutos e relativos</span>
-              <span class="pf-count" id="cnt0105">0/5</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0105">
-                <div class="vid" id="v010501"><div class="vid-title">Caminhos absolutos e relativos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010501','d')">✅</button><button class="vbtn" onclick="sv(event,'v010501','r')">🔴</button></div></div>
-                <div class="vid" id="v010502"><div class="vid-title">Caminhos absolutos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010502','d')">✅</button><button class="vbtn" onclick="sv(event,'v010502','r')">🔴</button></div></div>
-                <div class="vid" id="v010503"><div class="vid-title">Caminhos relativos à mesma pasta</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010503','d')">✅</button><button class="vbtn" onclick="sv(event,'v010503','r')">🔴</button></div></div>
-                <div class="vid" id="v010504"><div class="vid-title">Caminhos relativos com pastas diferentes</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010504','d')">✅</button><button class="vbtn" onclick="sv(event,'v010504','r')">🔴</button></div></div>
-                <div class="vid" id="v010505"><div class="vid-title">Caminhos absolutos e relativos em um servidor</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v010505','d')">✅</button><button class="vbtn" onclick="sv(event,'v010505','r')">🔴</button></div></div>
+          <div class="sf-inner" id="sfi-ca">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-ca')">
+              <div class="sf-inner-title">📂 05. Caminhos absolutos e relativos</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sf-inner-meta" id="sfi-ca-meta">0/5</span>
+                <span class="chevron">▾</span>
               </div>
-              <div class="quiz-inline" id="qi0105"></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-ca-01"><div class="vid-title">Caminhos absolutos e relativos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ca-02"><div class="vid-title">Caminhos absolutos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ca-03"><div class="vid-title">Caminhos relativos à mesma pasta</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ca-04"><div class="vid-title">Caminhos relativos com pastas diferentes</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ca-05"><div class="vid-title">Caminhos absolutos e relativos em um servidor</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-ca">
+                <div class="quiz-inline-hdr" onclick="toggleQi('qi-ca')">
+                  <div class="quiz-inline-title">🧠 Quiz — Caminhos Absolutos e Relativos</div>
+                  <span class="quiz-inline-locked" id="qi-ca-lock">Conclua todos os vídeos para desbloquear</span>
+                </div>
+                <div class="quiz-inline-body" id="qi-ca-body"></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- fim sf-main-body 01 -->
+      </div><!-- fim sfm01 -->
+
+      <!-- SF02: CSS -->
+      <div class="sf-main" id="sfm02">
+        <div class="sf-main-hdr" onclick="toggleSfMain('sfm02')">
+          <div class="sf-main-title">📁 <span>02. Fundamentos do CSS</span></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="sf-main-meta" id="sfm02-meta">0 vídeos assistidos</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="sf-main-body">
+
+          <!-- Conhecendo o CSS -->
+          <div class="sf-inner" id="sfi-css">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-css')">
+              <div class="sf-inner-title">📂 01. Conhecendo o CSS</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="sf-inner-meta" id="sfi-css-meta">0/10</span><span class="chevron">▾</span></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-css-01"><div class="vid-title">O que é CSS</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-02"><div class="vid-title">Comentários</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-03"><div class="vid-title">Anatomia</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-04"><div class="vid-title">Cascading</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-05"><div class="vid-title">Especificidade</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-06"><div class="vid-title">Mais específico</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-07"><div class="vid-title">Valores e unidades de medida</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-08"><div class="vid-title">Seletores</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-09"><div class="vid-title">Combinators</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-css-10"><div class="vid-title">Adicionando CSS no HTML</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-css"><div class="quiz-inline-hdr" onclick="toggleQi('qi-css')"><div class="quiz-inline-title">🧠 Quiz — Conhecendo o CSS</div><span class="quiz-inline-locked" id="qi-css-lock">Quiz em breve</span></div><div class="quiz-inline-body" id="qi-css-body"></div></div>
+            </div>
+          </div>
+
+          <!-- Box Model -->
+          <div class="sf-inner" id="sfi-bm">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-bm')">
+              <div class="sf-inner-title">📂 02. Box Model</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="sf-inner-meta" id="sfi-bm-meta">0/9</span><span class="chevron">▾</span></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-bm-01"><div class="vid-title">Box Model</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-02"><div class="vid-title">Display</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-03"><div class="vid-title">Display Block</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-04"><div class="vid-title">Display Inline</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-05"><div class="vid-title">Border</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-06"><div class="vid-title">Width e Height</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-07"><div class="vid-title">Margin</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-08"><div class="vid-title">Padding</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-bm-09"><div class="vid-title">Box Sizing</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-bm"><div class="quiz-inline-hdr" onclick="toggleQi('qi-bm')"><div class="quiz-inline-title">🧠 Quiz — Box Model</div><span class="quiz-inline-locked" id="qi-bm-lock">Quiz em breve</span></div><div class="quiz-inline-body" id="qi-bm-body"></div></div>
+            </div>
+          </div>
+
+          <!-- Fontes e textos -->
+          <div class="sf-inner" id="sfi-ft">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-ft')">
+              <div class="sf-inner-title">📂 03. Fontes e textos</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="sf-inner-meta" id="sfi-ft-meta">0/9</span><span class="chevron">▾</span></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-ft-01"><div class="vid-title">Fundamentos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-02"><div class="vid-title">Font Family</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-03"><div class="vid-title">Font Size</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-04"><div class="vid-title">Font Style, Font Weight</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-05"><div class="vid-title">Color, Text-Transform, Text-Decoration</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-06"><div class="vid-title">Text Align, Line Height</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-07"><div class="vid-title">Letter Spacing, Word Spacing</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-08"><div class="vid-title">Shorthand Font</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-ft-09"><div class="vid-title">Web Fonts</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-ft"><div class="quiz-inline-hdr" onclick="toggleQi('qi-ft')"><div class="quiz-inline-title">🧠 Quiz — Fontes e Textos</div><span class="quiz-inline-locked" id="qi-ft-lock">Quiz em breve</span></div><div class="quiz-inline-body" id="qi-ft-body"></div></div>
+            </div>
+          </div>
+
+          <!-- Cores e fundos -->
+          <div class="sf-inner" id="sfi-cf">
+            <div class="sf-inner-hdr" onclick="toggleSfInner('sfi-cf')">
+              <div class="sf-inner-title">📂 04. Cores e fundos</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="sf-inner-meta" id="sfi-cf-meta">0/5</span><span class="chevron">▾</span></div>
+            </div>
+            <div class="sf-inner-body">
+              <div class="videos">
+                <div class="vid" id="v-cf-01"><div class="vid-title">Cores e Fundos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-cf-02"><div class="vid-title">Nome de cores e hexadecimal</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-cf-03"><div class="vid-title">Background Color, Background Repeat</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-cf-04"><div class="vid-title">Background-Position, Background-Size</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+                <div class="vid" id="v-cf-05"><div class="vid-title">Background Shorthand</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+              </div>
+              <div class="quiz-inline locked" id="qi-cf"><div class="quiz-inline-hdr" onclick="toggleQi('qi-cf')"><div class="quiz-inline-title">🧠 Quiz — Cores e Fundos</div><span class="quiz-inline-locked" id="qi-cf-lock">Quiz em breve</span></div><div class="quiz-inline-body" id="qi-cf-body"></div></div>
             </div>
           </div>
 
         </div>
-      </div><!-- fim sf01 -->
+      </div><!-- fim sfm02 -->
 
-      <!-- ===== SUBPASTA 02: CSS ===== -->
-      <div class="sf" id="sf02">
-        <div class="sf-hdr" onclick="toggleEl('sf02')">
-          <span class="sf-icon">📁</span>
-          <span class="sf-lbl">02. Fundamentos do CSS</span>
-          <span class="sf-meta" id="sf02-meta">0 vídeos</span>
-          <span class="sf-chev">▾</span>
+      <!-- SF03: Projeto -->
+      <div class="sf-main" id="sfm03">
+        <div class="sf-main-hdr" onclick="toggleSfMain('sfm03')">
+          <div class="sf-main-title">🚀 <span>03. Projeto — Página de Receita</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span class="sf-main-meta" id="sfm03-meta">11 aulas</span><span class="chevron">▾</span></div>
         </div>
-        <div class="sf-body">
-
-          <!-- 01. Conhecendo CSS -->
-          <div class="pf" id="pf0201">
-            <div class="pf-hdr" onclick="toggleEl('pf0201')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">01. Conhecendo o CSS</span>
-              <span class="pf-count" id="cnt0201">0/10</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0201">
-                <div class="vid" id="v020101"><div class="vid-title">O que é CSS</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020101','d')">✅</button><button class="vbtn" onclick="sv(event,'v020101','r')">🔴</button></div></div>
-                <div class="vid" id="v020102"><div class="vid-title">Comentários</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020102','d')">✅</button><button class="vbtn" onclick="sv(event,'v020102','r')">🔴</button></div></div>
-                <div class="vid" id="v020103"><div class="vid-title">Anatomia</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020103','d')">✅</button><button class="vbtn" onclick="sv(event,'v020103','r')">🔴</button></div></div>
-                <div class="vid" id="v020104"><div class="vid-title">Cascading</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020104','d')">✅</button><button class="vbtn" onclick="sv(event,'v020104','r')">🔴</button></div></div>
-                <div class="vid" id="v020105"><div class="vid-title">Especificidade</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020105','d')">✅</button><button class="vbtn" onclick="sv(event,'v020105','r')">🔴</button></div></div>
-                <div class="vid" id="v020106"><div class="vid-title">Mais específico</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020106','d')">✅</button><button class="vbtn" onclick="sv(event,'v020106','r')">🔴</button></div></div>
-                <div class="vid" id="v020107"><div class="vid-title">Valores e unidades de medida</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020107','d')">✅</button><button class="vbtn" onclick="sv(event,'v020107','r')">🔴</button></div></div>
-                <div class="vid" id="v020108"><div class="vid-title">Seletores</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020108','d')">✅</button><button class="vbtn" onclick="sv(event,'v020108','r')">🔴</button></div></div>
-                <div class="vid" id="v020109"><div class="vid-title">Combinators</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020109','d')">✅</button><button class="vbtn" onclick="sv(event,'v020109','r')">🔴</button></div></div>
-                <div class="vid" id="v020110"><div class="vid-title">Adicionando CSS no HTML</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020110','d')">✅</button><button class="vbtn" onclick="sv(event,'v020110','r')">🔴</button></div></div>
-              </div>
-              <div class="quiz-inline" id="qi0201"></div>
-            </div>
+        <div class="sf-main-body">
+          <div class="videos">
+            <div class="vid" id="v-pj-01"><div class="vid-title">O Projeto no Figma</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-02"><div class="vid-title">Figma Página de Receita</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-03"><div class="vid-title">Customizando o VSCode</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-04"><div class="vid-title">Iniciando o projeto</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-05"><div class="vid-title">Estrutura HTML inicial</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-06"><div class="vid-title">Adicionando imagens e estilos</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-07"><div class="vid-title">Imagem de fundo e container page</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-08"><div class="vid-title">Trabalhando as fontes</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-09"><div class="vid-title">Personalizando espaços</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-10"><div class="vid-title">Adicionando o rodapé</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
+            <div class="vid" id="v-pj-11"><div class="vid-title">Publicando no Github</div><div class="vid-actions"><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'done')">✅</button><button class="vbtn" onclick="setVid(event,this.parentNode.parentNode,'rev')">🔴</button></div></div>
           </div>
-
-          <!-- 02. Box Model -->
-          <div class="pf" id="pf0202">
-            <div class="pf-hdr" onclick="toggleEl('pf0202')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">02. Box Model</span>
-              <span class="pf-count" id="cnt0202">0/9</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0202">
-                <div class="vid" id="v020201"><div class="vid-title">Box Model</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020201','d')">✅</button><button class="vbtn" onclick="sv(event,'v020201','r')">🔴</button></div></div>
-                <div class="vid" id="v020202"><div class="vid-title">Display</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020202','d')">✅</button><button class="vbtn" onclick="sv(event,'v020202','r')">🔴</button></div></div>
-                <div class="vid" id="v020203"><div class="vid-title">Display Block</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020203','d')">✅</button><button class="vbtn" onclick="sv(event,'v020203','r')">🔴</button></div></div>
-                <div class="vid" id="v020204"><div class="vid-title">Display Inline</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020204','d')">✅</button><button class="vbtn" onclick="sv(event,'v020204','r')">🔴</button></div></div>
-                <div class="vid" id="v020205"><div class="vid-title">Border</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020205','d')">✅</button><button class="vbtn" onclick="sv(event,'v020205','r')">🔴</button></div></div>
-                <div class="vid" id="v020206"><div class="vid-title">Width e Height</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020206','d')">✅</button><button class="vbtn" onclick="sv(event,'v020206','r')">🔴</button></div></div>
-                <div class="vid" id="v020207"><div class="vid-title">Margin</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020207','d')">✅</button><button class="vbtn" onclick="sv(event,'v020207','r')">🔴</button></div></div>
-                <div class="vid" id="v020208"><div class="vid-title">Padding</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020208','d')">✅</button><button class="vbtn" onclick="sv(event,'v020208','r')">🔴</button></div></div>
-                <div class="vid" id="v020209"><div class="vid-title">Box Sizing</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020209','d')">✅</button><button class="vbtn" onclick="sv(event,'v020209','r')">🔴</button></div></div>
-              </div>
-              <div class="quiz-inline" id="qi0202"></div>
-            </div>
-          </div>
-
-          <!-- 03. Fontes e textos -->
-          <div class="pf" id="pf0203">
-            <div class="pf-hdr" onclick="toggleEl('pf0203')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">03. Fontes e textos</span>
-              <span class="pf-count" id="cnt0203">0/9</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0203">
-                <div class="vid" id="v020301"><div class="vid-title">Fundamentos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020301','d')">✅</button><button class="vbtn" onclick="sv(event,'v020301','r')">🔴</button></div></div>
-                <div class="vid" id="v020302"><div class="vid-title">Font Family</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020302','d')">✅</button><button class="vbtn" onclick="sv(event,'v020302','r')">🔴</button></div></div>
-                <div class="vid" id="v020303"><div class="vid-title">Font Size</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020303','d')">✅</button><button class="vbtn" onclick="sv(event,'v020303','r')">🔴</button></div></div>
-                <div class="vid" id="v020304"><div class="vid-title">Font Style, Font Weight</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020304','d')">✅</button><button class="vbtn" onclick="sv(event,'v020304','r')">🔴</button></div></div>
-                <div class="vid" id="v020305"><div class="vid-title">Color, Text-Transform, Text-Decoration</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020305','d')">✅</button><button class="vbtn" onclick="sv(event,'v020305','r')">🔴</button></div></div>
-                <div class="vid" id="v020306"><div class="vid-title">Text Align, Line Height</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020306','d')">✅</button><button class="vbtn" onclick="sv(event,'v020306','r')">🔴</button></div></div>
-                <div class="vid" id="v020307"><div class="vid-title">Letter Spacing, Word Spacing</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020307','d')">✅</button><button class="vbtn" onclick="sv(event,'v020307','r')">🔴</button></div></div>
-                <div class="vid" id="v020308"><div class="vid-title">Shorthand Font</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020308','d')">✅</button><button class="vbtn" onclick="sv(event,'v020308','r')">🔴</button></div></div>
-                <div class="vid" id="v020309"><div class="vid-title">Web Fonts</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020309','d')">✅</button><button class="vbtn" onclick="sv(event,'v020309','r')">🔴</button></div></div>
-              </div>
-              <div class="quiz-inline" id="qi0203"></div>
-            </div>
-          </div>
-
-          <!-- 04. Cores e fundos -->
-          <div class="pf" id="pf0204">
-            <div class="pf-hdr" onclick="toggleEl('pf0204')">
-              <span style="font-size:11px">📂</span><span class="pf-lbl">04. Cores e fundos</span>
-              <span class="pf-count" id="cnt0204">0/5</span><span class="pf-chev">▾</span>
-            </div>
-            <div class="pf-body">
-              <div class="vids" id="vg0204">
-                <div class="vid" id="v020401"><div class="vid-title">Cores e Fundos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020401','d')">✅</button><button class="vbtn" onclick="sv(event,'v020401','r')">🔴</button></div></div>
-                <div class="vid" id="v020402"><div class="vid-title">Nome de cores e hexadecimal</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020402','d')">✅</button><button class="vbtn" onclick="sv(event,'v020402','r')">🔴</button></div></div>
-                <div class="vid" id="v020403"><div class="vid-title">Background Color, Background Repeat</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020403','d')">✅</button><button class="vbtn" onclick="sv(event,'v020403','r')">🔴</button></div></div>
-                <div class="vid" id="v020404"><div class="vid-title">Background-Position, Background-Size</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020404','d')">✅</button><button class="vbtn" onclick="sv(event,'v020404','r')">🔴</button></div></div>
-                <div class="vid" id="v020405"><div class="vid-title">Background Shorthand</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v020405','d')">✅</button><button class="vbtn" onclick="sv(event,'v020405','r')">🔴</button></div></div>
-              </div>
-              <div class="quiz-inline" id="qi0204"></div>
-            </div>
-          </div>
-
-        </div>
-      </div><!-- fim sf02 -->
-
-      <!-- ===== SUBPASTA 03: PROJETO ===== -->
-      <div class="sf" id="sf03">
-        <div class="sf-hdr" onclick="toggleEl('sf03')">
-          <span class="sf-icon">🚀</span>
-          <span class="sf-lbl">03. Projeto — Página de Receita</span>
-          <span class="sf-meta" id="sf03-meta">11 aulas</span>
-          <span class="sf-chev">▾</span>
-        </div>
-        <div class="sf-body">
-          <div class="vids" id="vg03">
-            <div class="vid" id="v0301"><div class="vid-title">O Projeto no Figma</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0301','d')">✅</button><button class="vbtn" onclick="sv(event,'v0301','r')">🔴</button></div></div>
-            <div class="vid" id="v0302"><div class="vid-title">Figma Página de Receita</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0302','d')">✅</button><button class="vbtn" onclick="sv(event,'v0302','r')">🔴</button></div></div>
-            <div class="vid" id="v0303"><div class="vid-title">Customizando o VSCode</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0303','d')">✅</button><button class="vbtn" onclick="sv(event,'v0303','r')">🔴</button></div></div>
-            <div class="vid" id="v0304"><div class="vid-title">Iniciando o projeto</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0304','d')">✅</button><button class="vbtn" onclick="sv(event,'v0304','r')">🔴</button></div></div>
-            <div class="vid" id="v0305"><div class="vid-title">Estrutura HTML inicial</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0305','d')">✅</button><button class="vbtn" onclick="sv(event,'v0305','r')">🔴</button></div></div>
-            <div class="vid" id="v0306"><div class="vid-title">Adicionando imagens e estilos</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0306','d')">✅</button><button class="vbtn" onclick="sv(event,'v0306','r')">🔴</button></div></div>
-            <div class="vid" id="v0307"><div class="vid-title">Imagem de fundo e container page</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0307','d')">✅</button><button class="vbtn" onclick="sv(event,'v0307','r')">🔴</button></div></div>
-            <div class="vid" id="v0308"><div class="vid-title">Trabalhando as fontes</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0308','d')">✅</button><button class="vbtn" onclick="sv(event,'v0308','r')">🔴</button></div></div>
-            <div class="vid" id="v0309"><div class="vid-title">Personalizando espaços</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0309','d')">✅</button><button class="vbtn" onclick="sv(event,'v0309','r')">🔴</button></div></div>
-            <div class="vid" id="v0310"><div class="vid-title">Adicionando o rodapé</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0310','d')">✅</button><button class="vbtn" onclick="sv(event,'v0310','r')">🔴</button></div></div>
-            <div class="vid" id="v0311"><div class="vid-title">Publicando no Github</div><div class="vbtns"><button class="vbtn" onclick="sv(event,'v0311','d')">✅</button><button class="vbtn" onclick="sv(event,'v0311','r')">🔴</button></div></div>
-          </div>
-          <div class="note" style="margin-top:10px;">🚀 <strong>Primeiro projeto completo!</strong> Ao publicar no GitHub, você pratica o Git e tem o primeiro projeto do portfólio.</div>
+          <div class="mod-note" style="margin-top:10px;">🚀 <strong>Primeiro projeto completo!</strong> Ao publicar no GitHub, você pratica o Git e tem o primeiro projeto do portfólio.</div>
         </div>
       </div>
 
-      <!-- ===== SUBPASTA 04: DESAFIO ===== -->
-      <div class="sf" id="sf04">
-        <div class="sf-hdr" onclick="toggleEl('sf04')">
-          <span class="sf-icon">🏆</span>
-          <span class="sf-lbl">04. Desafio — Local Turístico</span>
-          <span class="sf-meta">Projeto solo</span>
-          <span class="sf-chev">▾</span>
+      <!-- SF04: Desafio -->
+      <div class="sf-main" id="sfm04">
+        <div class="sf-main-hdr" onclick="toggleSfMain('sfm04')">
+          <div class="sf-main-title">🏆 <span>04. Desafio — Local Turístico</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span class="sf-main-meta">Projeto solo</span><span class="chevron">▾</span></div>
         </div>
-        <div class="sf-body">
-          <div class="proj">
+        <div class="sf-main-body">
+          <div class="proj-card">
             <div class="proj-title">🗺️ Desafio Prático: Local Turístico</div>
             <div class="proj-desc">Crie uma página web sobre um local turístico à sua escolha. Sem aula guiada — você aplica tudo sozinho. HTML semântico + CSS completo. Publique no GitHub quando terminar.</div>
-            <div class="proj-chk" id="pc-desafio" onclick="toggleProj('pc-desafio','desafio')">
-              <div class="proj-cb"><div class="proj-cbi">✓</div></div>
-              <div class="proj-lbl">Marcar como concluído e publicado no GitHub</div>
+            <div class="proj-check" id="desafio-check" onclick="toggleProj('desafio-check','desafio-done')">
+              <div class="proj-cb"><div class="proj-cb-inner">✓</div></div>
+              <div class="proj-check-label">Marcar como concluído e publicado no GitHub</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ===== SUBPASTA 05: QUIZ FINAL ===== -->
-      <div class="sf" id="sf05">
-        <div class="sf-hdr" onclick="toggleEl('sf05')">
-          <span class="sf-icon">🧠</span>
-          <span class="sf-lbl">05. Quiz Final — Ir para aba "Quiz Final N03"</span>
-          <span class="sf-meta">12 questões</span>
-          <span class="sf-chev">▾</span>
+      <!-- SF05: Quiz Final -->
+      <div class="sf-main" id="sfm05">
+        <div class="sf-main-hdr" onclick="toggleSfMain('sfm05')">
+          <div class="sf-main-title">🧠 <span>05. Quiz Final — aba "Quiz Final N03"</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span class="sf-main-meta">12 questões</span><span class="chevron">▾</span></div>
         </div>
-        <div class="sf-body">
-          <div class="note">Depois de terminar todos os vídeos e o desafio, <strong>vá para a aba "Quiz Final N03"</strong> no topo. São 12 questões gerais cobrindo tudo do módulo.</div>
+        <div class="sf-main-body">
+          <div class="mod-note">Depois de terminar todos os vídeos e o desafio, <strong>vá para a aba "Quiz Final N03"</strong> no topo. 12 questões gerais cobrindo tudo do módulo.</div>
         </div>
       </div>
 
-    </div>
-  </div><!-- fim mod-body N03 -->
+    </div><!-- fim mod-body N03 -->
+  </div><!-- fim N03 -->
 
   <!-- N04–N14 -->
-  <div class="mod skip" id="m04"><div class="mod-hdr" onclick="toggleEl('m04')"><div class="mod-num"><span class="n">04</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Usando IA no Aprendizado</div><div class="mod-sub">Você já usa — pode pular</div></div><div class="mod-right"><span class="badge b-skip">Pular</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Olhada rápida de 20–30 min. Se não tiver nada novo, segue pro N05.</div></div></div>
-  <div class="mod locked" id="m05"><div class="mod-hdr" onclick="toggleEl('m05')"><div class="mod-num"><span class="n">05</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Avançando no HTML e CSS</div><div class="mod-sub">Flexbox, Grid, responsividade</div></div><div class="mod-right"><span class="badge b-next">Em breve</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">🔒 Só entre aqui depois de terminar o N03 completo.</div></div></div>
-  <div class="mod locked" id="m06"><div class="mod-hdr" onclick="toggleEl('m06')"><div class="mod-num"><span class="n">06</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">JavaScript</div><div class="mod-sub">Core da formação · não acelere</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">⚠️ Base de tudo — React, Node, TypeScript. Vá devagar aqui.</div></div></div>
-  <div class="mod locked" id="m07"><div class="mod-hdr" onclick="toggleEl('m07')"><div class="mod-num"><span class="n">07</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">TypeScript</div><div class="mod-sub">Faz sentido após JS sólido</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">TypeScript é JS com tipos. Só faz sentido real após dominar JS puro.</div></div></div>
-  <div class="mod locked" id="m08"><div class="mod-hdr" onclick="toggleEl('m08')"><div class="mod-num"><span class="n">08</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Iniciando no Node.js</div><div class="mod-sub">Entrada no back-end</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Aqui você entende o que acontece no servidor.</div></div></div>
-  <div class="mod locked" id="m09"><div class="mod-hdr" onclick="toggleEl('m09')"><div class="mod-num"><span class="n">09</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">API REST com Node.js</div><div class="mod-sub">Back-end aplicado</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Você cria APIs que o front-end consome.</div></div></div>
-  <div class="mod locked" id="m10"><div class="mod-hdr" onclick="toggleEl('m10')"><div class="mod-num"><span class="n">10</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Node.js com Containers</div><div class="mod-sub">Docker e deploy</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Docker, containers, deploy em produção.</div></div></div>
-  <div class="mod locked" id="m11"><div class="mod-hdr" onclick="toggleEl('m11')"><div class="mod-num"><span class="n">11</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Bônus — API do Refund 2.0</div><div class="mod-sub">Projeto prático bônus</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Projeto real completo para portfólio.</div></div></div>
-  <div class="mod locked" id="m12"><div class="mod-hdr" onclick="toggleEl('m12')"><div class="mod-num"><span class="n">12</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Iniciando no React</div><div class="mod-sub">Com base sólida vai fluir melhor</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Tudo que aprendeu vira componente aqui.</div></div></div>
-  <div class="mod locked" id="m13"><div class="mod-hdr" onclick="toggleEl('m13')"><div class="mod-num"><span class="n">13</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Avançando no React</div><div class="mod-sub">Hooks, context, patterns</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">Aqui você escreve React de forma profissional.</div></div></div>
-  <div class="mod locked" id="m14"><div class="mod-hdr" onclick="toggleEl('m14')"><div class="mod-num"><span class="n">14</span><small>nível</small></div><div class="mod-inf"><div class="mod-title">Desafio Prático — HelpDesk</div><div class="mod-sub">Projeto final · portfólio real</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chev">▾</span></div></div><div class="mod-body"><div class="note">🏁 Linha de chegada. Projeto full stack completo.</div></div></div>
+  <div class="mod skip" id="mod04"><div class="mod-hdr" onclick="toggleMod('mod04')"><div class="mod-num"><span class="n">04</span><small>nível</small></div><div><div class="mod-title">Usando IA no Aprendizado</div><div class="mod-sub">Você já usa — pode pular</div></div><div class="mod-right"><span class="badge b-skip">Pular</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Olhada rápida de 20–30 min. Se não tiver nada novo, segue pro N05.</div></div></div>
+  <div class="mod locked" id="mod05"><div class="mod-hdr" onclick="toggleMod('mod05')"><div class="mod-num"><span class="n">05</span><small>nível</small></div><div><div class="mod-title">Avançando no HTML e CSS</div><div class="mod-sub">Flexbox, Grid, responsividade</div></div><div class="mod-right"><span class="badge b-next">Em breve</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">🔒 Só entre aqui depois de terminar o N03 completo.</div></div></div>
+  <div class="mod locked" id="mod06"><div class="mod-hdr" onclick="toggleMod('mod06')"><div class="mod-num"><span class="n">06</span><small>nível</small></div><div><div class="mod-title">JavaScript</div><div class="mod-sub">Core da formação · não acelere</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">⚠️ Base de tudo — React, Node, TypeScript. Vá devagar aqui.</div></div></div>
+  <div class="mod locked" id="mod07"><div class="mod-hdr" onclick="toggleMod('mod07')"><div class="mod-num"><span class="n">07</span><small>nível</small></div><div><div class="mod-title">TypeScript</div><div class="mod-sub">Faz sentido após JS sólido</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">TypeScript é JS com tipos. Só faz sentido após dominar JS puro.</div></div></div>
+  <div class="mod locked" id="mod08"><div class="mod-hdr" onclick="toggleMod('mod08')"><div class="mod-num"><span class="n">08</span><small>nível</small></div><div><div class="mod-title">Iniciando no Node.js</div><div class="mod-sub">Entrada no back-end</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Aqui você entende o que acontece no servidor.</div></div></div>
+  <div class="mod locked" id="mod09"><div class="mod-hdr" onclick="toggleMod('mod09')"><div class="mod-num"><span class="n">09</span><small>nível</small></div><div><div class="mod-title">API REST com Node.js</div><div class="mod-sub">Back-end aplicado</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Você cria APIs que o front-end consome.</div></div></div>
+  <div class="mod locked" id="mod10"><div class="mod-hdr" onclick="toggleMod('mod10')"><div class="mod-num"><span class="n">10</span><small>nível</small></div><div><div class="mod-title">Node.js com Containers</div><div class="mod-sub">Docker e deploy</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Docker, containers, deploy em produção.</div></div></div>
+  <div class="mod locked" id="mod11"><div class="mod-hdr" onclick="toggleMod('mod11')"><div class="mod-num"><span class="n">11</span><small>nível</small></div><div><div class="mod-title">Bônus — API do Refund 2.0</div><div class="mod-sub">Projeto prático bônus</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Projeto real completo para portfólio.</div></div></div>
+  <div class="mod locked" id="mod12"><div class="mod-hdr" onclick="toggleMod('mod12')"><div class="mod-num"><span class="n">12</span><small>nível</small></div><div><div class="mod-title">Iniciando no React</div><div class="mod-sub">Com base sólida vai fluir melhor</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Tudo que aprendeu vira componente aqui.</div></div></div>
+  <div class="mod locked" id="mod13"><div class="mod-hdr" onclick="toggleMod('mod13')"><div class="mod-num"><span class="n">13</span><small>nível</small></div><div><div class="mod-title">Avançando no React</div><div class="mod-sub">Hooks, context, patterns</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">Aqui você escreve React de forma profissional.</div></div></div>
+  <div class="mod locked" id="mod14"><div class="mod-hdr" onclick="toggleMod('mod14')"><div class="mod-num"><span class="n">14</span><small>nível</small></div><div><div class="mod-title">Desafio Prático — HelpDesk</div><div class="mod-sub">Projeto final · portfólio real</div></div><div class="mod-right"><span class="badge b-lock">—</span><span class="chevron">▾</span></div></div><div class="mod-body"><div class="mod-note">🏁 Linha de chegada. Projeto full stack completo.</div></div></div>
 
 </div><!-- fim page-plano -->
 
-<!-- ===== QUIZ FINAL N03 ===== -->
-<div class="page" id="page-quiz">
-  <div class="quiz-body" style="display:block;padding:0;">
-    <div class="note" style="margin-bottom:16px;">🏆 <strong>Quiz Final — Nível 03</strong> · 12 questões gerais cobrindo HTML e CSS. Faça esse quiz depois de terminar todos os vídeos e o desafio.</div>
-    <div id="qFinal"></div>
-    <div class="quiz-acts" style="margin-top:14px;">
-      <button class="qbtn qbp" onclick="submitFinal()">Ver resultado</button>
-      <button class="qbtn qbs" onclick="resetFinal()">Reiniciar</button>
+<!-- ===== QUIZ FINAL ===== -->
+<div class="page" id="page-quizfinal">
+  <div style="background:var(--s1);border:1px solid var(--b2);border-radius:10px;padding:16px;margin-bottom:16px;font-size:11px;color:var(--muted);line-height:1.7;">
+    <strong style="color:var(--text);">Quiz Final — Nível 03 · HTML e CSS</strong><br>
+    12 questões gerais cobrindo HTML e CSS. Faça esse quiz depois de terminar todos os vídeos e o desafio.
+  </div>
+  <div id="qfQuestions"></div>
+  <div class="quiz-actions">
+    <button class="qbtn qbtn-p" onclick="submitQF()">Ver resultado</button>
+    <button class="qbtn qbtn-s" onclick="resetQF()">Reiniciar</button>
+  </div>
+  <div class="quiz-result" id="qfResult">
+    <div class="qr-score" id="qfScore">0/12</div>
+    <div class="qr-label" id="qfLabel">Resultado</div>
+    <div class="qr-row">
+      <div class="qr-stat ok"><div class="n" id="qfCorrect">0</div><div class="l">Acertos</div></div>
+      <div class="qr-stat nok"><div class="n" id="qfWrong">0</div><div class="l">Erros</div></div>
+      <div class="qr-stat"><div class="n" id="qfPct">0%</div><div class="l">Aproveit.</div></div>
     </div>
-    <div class="qresult" id="qFinalResult">
-      <div class="qr-score" id="qfs"></div>
-      <div class="qr-lbl" id="qfl"></div>
-      <div class="qr-stats">
-        <div class="qr-stat ok"><div class="n" id="qfc">0</div><div class="l">Acertos</div></div>
-        <div class="qr-stat nok"><div class="n" id="qfw">0</div><div class="l">Erros</div></div>
-        <div class="qr-stat"><div class="n" id="qfp">0%</div><div class="l">Aproveit.</div></div>
-      </div>
-      <div id="qfm"></div>
-    </div>
+    <div id="qfMissed"></div>
   </div>
 </div>
 
@@ -627,56 +661,123 @@ h1 em{color:var(--accent);font-style:normal;}
 <div class="page" id="page-guia">
   <div class="guide-hero">
     <h2>🧭 Como seguir esse plano</h2>
-    <p>Tudo fechado por padrão — abra só o que está estudando agora. Um vídeo por vez, pratica no editor, marca o estado. O plano cuida do resto.</p>
+    <p>Tudo fechado por padrão — abra só o que está estudando agora. Um vídeo por vez, pratica no editor, marca o estado. O quiz aparece automaticamente quando você terminar todos os vídeos de uma pasta.</p>
   </div>
   <div class="audio-card">
     <div class="audio-lbl">Ouvir explicação</div>
-    <div class="audio-ctrl" id="aC">
-      <button class="play-btn" id="pB" onclick="toggleAudio()">▶</button>
-      <div class="wform"><div class="wb" style="height:30%"></div><div class="wb" style="height:65%"></div><div class="wb" style="height:45%"></div><div class="wb" style="height:80%"></div><div class="wb" style="height:35%"></div><div class="wb" style="height:70%"></div><div class="wb" style="height:55%"></div><div class="wb" style="height:90%"></div><div class="wb" style="height:40%"></div><div class="wb" style="height:60%"></div><div class="wb" style="height:75%"></div><div class="wb" style="height:50%"></div><div class="wb" style="height:85%"></div><div class="wb" style="height:38%"></div><div class="wb" style="height:65%"></div><div class="wb" style="height:48%"></div></div>
-      <div class="atime" id="aT">0:00</div>
+    <div class="audio-ctrl" id="audioCtrl">
+      <button class="play-btn" id="playBtn" onclick="toggleAudio()">▶</button>
+      <div class="waveform">
+        <div class="wbar" style="height:30%"></div><div class="wbar" style="height:65%"></div><div class="wbar" style="height:45%"></div><div class="wbar" style="height:80%"></div><div class="wbar" style="height:35%"></div><div class="wbar" style="height:70%"></div><div class="wbar" style="height:55%"></div><div class="wbar" style="height:90%"></div><div class="wbar" style="height:40%"></div><div class="wbar" style="height:60%"></div><div class="wbar" style="height:75%"></div><div class="wbar" style="height:50%"></div><div class="wbar" style="height:85%"></div><div class="wbar" style="height:38%"></div><div class="wbar" style="height:65%"></div><div class="wbar" style="height:48%"></div>
+      </div>
+      <div class="audio-time" id="audioTime">0:00</div>
     </div>
-    <div class="asel">
-      <button class="abtn on" id="ab1" onclick="selAudio(1)">Visão geral</button>
-      <button class="abtn" id="ab2" onclick="selAudio(2)">3 estados</button>
-      <button class="abtn" id="ab3" onclick="selAudio(3)">Quizzes</button>
+    <div class="audio-sel">
+      <button class="abtn active" id="ab1" onclick="selectAudio(1)">Visão geral</button>
+      <button class="abtn" id="ab2" onclick="selectAudio(2)">3 estados</button>
+      <button class="abtn" id="ab3" onclick="selectAudio(3)">Quizzes</button>
     </div>
   </div>
-  <div class="leg">
+  <div class="legend" style="margin-bottom:20px;">
     <h3>Legenda</h3>
-    <div class="leg-grid">
-      <div class="leg-item"><div class="ldot" style="background:#3a3a55;border:1px solid #5a5a70"></div>⬜ Não assistido</div>
-      <div class="leg-item"><div class="ldot" style="background:#34d399"></div>✅ Assistido e fixou</div>
-      <div class="leg-item"><div class="ldot" style="background:#f87171"></div>🔴 Precisa revisar</div>
-      <div class="leg-item"><div class="ldot" style="background:#22d3ee"></div>📁 Subpasta principal</div>
-      <div class="leg-item"><div class="ldot" style="background:#7c6af8"></div>Roxo = módulo ativo</div>
-      <div class="leg-item"><div class="ldot" style="background:#34d399"></div>Verde = módulo feito</div>
+    <div class="legend-grid">
+      <div class="legend-item"><div class="ldot" style="background:#3a3a55;border:1px solid #5a5a70"></div>⬜ Não assistido</div>
+      <div class="legend-item"><div class="ldot" style="background:#34d399"></div>✅ Assistido e fixou</div>
+      <div class="legend-item"><div class="ldot" style="background:#f87171"></div>🔴 Precisa revisar</div>
+      <div class="legend-item"><div class="ldot" style="background:#7c6af8"></div>Roxo = módulo ativo</div>
+      <div class="legend-item"><div class="ldot" style="background:#34d399"></div>Verde = módulo feito</div>
+      <div class="legend-item"><div class="ldot" style="background:#22d3ee"></div>Ciano = subpasta principal</div>
     </div>
   </div>
   <div class="slabel">Passo a passo</div>
   <div class="steps">
-    <div class="step"><div class="sn">1</div><div class="sb"><h3>Abre a subpasta que vai estudar</h3><p>Tudo fica fechado por padrão. Clica na <strong>📁 subpasta</strong> para abrir, depois clica na <strong>📂 pasta interna</strong> para ver os vídeos. Abre só o que está estudando agora.</p></div></div>
-    <div class="step"><div class="sn">2</div><div class="sb"><h3>Assiste e pratica no editor</h3><p>Para cada vídeo: assiste e <strong>digita o código junto</strong>. Não marque como feito se só assistiu. Conta quando você praticou.</p></div></div>
-    <div class="step"><div class="sn">3</div><div class="sb"><h3>Marca o estado</h3><p>Clica <strong>✅</strong> se absorveu. Clica <strong>🔴</strong> se ficou dúvida. O 🔴 vai pra Fila de Revisão no topo automaticamente.</p></div></div>
-    <div class="step"><div class="sn">4</div><div class="sb"><h3>Quiz aparece ao terminar a pasta</h3><p>Quando todos os vídeos de uma pasta estiverem <strong>✅ verdes</strong>, o quiz daquela pasta é <strong>desbloqueado automaticamente</strong>. Responda antes de passar pra próxima.</p><div class="ex"><strong>Exemplo:</strong> terminou todos os vídeos de "Primeiros Passos" → quiz de Primeiros Passos aparece. Responda, veja o resultado, depois abre a próxima pasta.</div></div></div>
-    <div class="step"><div class="sn">5</div><div class="sb"><h3>Fila de revisão</h3><p>Aparece no topo da aba Plano sempre que você tiver vídeos com 🔴. Quando revisitar e fixar, clica em <strong>"Limpar 🔴"</strong> na fila.</p></div></div>
-    <div class="step"><div class="sn">6</div><div class="sb"><h3>Quiz Final ao terminar tudo</h3><p>Depois de todos os vídeos, projetos e desafio, vai na aba <strong>"Quiz Final N03"</strong>. 12 questões gerais. O resultado mostra exatamente o que revisar.</p></div></div>
+    <div class="step"><div class="step-n">1</div><div class="step-b"><h3>Abre a subpasta que vai estudar</h3><p>Tudo fechado por padrão. Clica na <strong>📁 subpasta principal</strong> para abrir, depois clica na <strong>📂 pasta interna</strong> para ver os vídeos. Abre só o que está estudando.</p></div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-b"><h3>Assiste e pratica no editor</h3><p>Para cada vídeo: assiste e <strong>digita o código junto</strong>. Não marque como feito se só assistiu. Conta quando você praticou.</p></div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-b"><h3>Marca o estado do vídeo</h3><p>Clica <strong>✅</strong> se absorveu. Clica <strong>🔴</strong> se ficou dúvida. O 🔴 vai automaticamente pra Fila de Revisão no topo.</p></div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-b"><h3>Quiz desbloqueia automaticamente</h3><p>Quando todos os vídeos de uma pasta estiverem <strong>✅ verdes</strong>, o quiz daquela pasta desbloqueia. Responda antes de passar pra próxima.</p><div class="example">Terminou "Primeiros Passos" → quiz aparece → responde → abre próxima pasta.</div></div></div>
+    <div class="step"><div class="step-n">5</div><div class="step-b"><h3>Quiz Final ao terminar tudo</h3><p>Depois de todos os vídeos e o desafio, vai na aba <strong>"Quiz Final N03"</strong>. 12 questões gerais. O resultado mostra o que revisar.</p></div></div>
   </div>
 </div>
 
-</div><!-- wrap -->
+</div><!-- fim wrap -->
 
 <script>
+// ===== DADOS DOS QUIZZES (caracteres HTML escapados corretamente) =====
+function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+const QUIZZES = {
+  'pp': {
+    title: 'Quiz — Primeiros Passos',
+    vids: ['v-pp-01','v-pp-02','v-pp-03','v-pp-04','v-pp-05','v-pp-06','v-pp-07'],
+    questions: [
+      { q:'O que significa a sigla HTML?', opts:['Hyper Text Markup Language','High-level Text Manipulation Language','Hyperlink and Text Management Language','Hyper Transfer Markup Language'], ans:0 },
+      { q:'Como você adiciona um comentário em HTML?', opts:['// Este é um comentário','&lt;!-- Este é um comentário --&gt;','/ Este é um comentário /','** Este é um comentário **'], ans:1 },
+      { q:'O que é o fluxo HTML?', opts:['A direção do vento na página','A ordem em que as tags são processadas e exibidas','Uma animação em HTML','Um tipo de layout específico'], ans:1 },
+      { q:'Quais são os caracteres reservados em HTML?', opts:['@ e #','% e !','&amp; e &lt;','$ e *'], ans:2 }
+    ]
+  },
+  'at': {
+    title: 'Quiz — Atributos',
+    vids: ['v-at-01','v-at-02','v-at-03','v-at-04','v-at-05','v-at-06','v-at-07'],
+    questions: [
+      { q:'O que são atributos em HTML?', opts:['Elementos HTML especiais','Informações adicionais sobre tags','Tags específicas para formatação','Nomes de classes em CSS'], ans:1 },
+      { q:'O que o atributo "class" faz em HTML?', opts:['Adiciona uma classe à tag','Define o conteúdo da tag','Especifica a posição da tag na página','Adiciona um comentário à tag'], ans:0 },
+      { q:'O que são atributos booleanos em HTML?', opts:['Atributos que aceitam apenas valores booleanos (true/false)','Atributos específicos para formatação de texto','Atributos que definem classes em elementos HTML','Atributos que controlam o fluxo de execução do JavaScript'], ans:0 },
+      { q:'O que são atributos globais em HTML?', opts:['Atributos exclusivos para elementos de formulário','Atributos relacionados à formatação de texto','Atributos que podem ser usados em qualquer elemento HTML','Atributos específicos para imagens'], ans:2 },
+      { q:'Como você define uma classe em um elemento HTML?', opts:['&lt;div class="minha-classe"&gt;','&lt;div style="minha-classe"&gt;','&lt;div id="minha-classe"&gt;','&lt;div nome="minha-classe"&gt;'], ans:0 }
+    ]
+  },
+  'ec': {
+    title: 'Quiz — Elementos de Conteúdo',
+    vids: ['v-ec-01','v-ec-02','v-ec-03','v-ec-04','v-ec-05','v-ec-06','v-ec-07'],
+    questions: [
+      { q:'O que é semântica em HTML?', opts:['Uma forma de codificar páginas usando apenas números','A prática de atribuir significado estruturado aos elementos HTML para melhorar a compreensão pelos navegadores e motores de busca','Um estilo de formatação de texto para torná-lo mais legível','A capacidade de adicionar animações em elementos HTML'], ans:1 },
+      { q:'Qual elemento HTML é usado para criar um título principal em uma página?', opts:['&lt;header&gt;','&lt;h1&gt;','&lt;title&gt;','&lt;main&gt;'], ans:1 },
+      { q:'Como você cria uma lista não ordenada em HTML?', opts:['&lt;ul&gt;','&lt;list&gt;','&lt;ol&gt;','&lt;ordered&gt;'], ans:0 },
+      { q:'Como você cria um hiperlink em HTML?', opts:['&lt;link src="url"&gt;','&lt;hyperlink&gt;Link Text&lt;/hyperlink&gt;','&lt;href="url"&gt;Link Text&lt;/href&gt;','&lt;a href="url"&gt;Link Text&lt;/a&gt;'], ans:3 },
+      { q:'Qual é a tag HTML para inserir uma imagem?', opts:['&lt;img src="imagem.jpg" alt="Descrição"&gt;','&lt;image src="imagem.jpg" alt="Descrição"&gt;','&lt;picture src="imagem.jpg" alt="Descrição"&gt;','&lt;figure src="imagem.jpg" alt="Descrição"&gt;'], ans:0 }
+    ]
+  },
+  'ee': {
+    title: 'Quiz — Elementos Estruturais',
+    vids: ['v-ee-01','v-ee-02','v-ee-03','v-ee-04','v-ee-05','v-ee-06'],
+    questions: [
+      { q:'Para adicionar uma informação no rodapé da página qual tag é a mais apropriada?', opts:['&lt;main&gt;&lt;/main&gt;','&lt;aside&gt;&lt;/aside&gt;','&lt;footer&gt;&lt;/footer&gt;','&lt;rodape&gt;&lt;/rodape&gt;'], ans:2 },
+      { q:'A tag &lt;nav&gt; é utilizada para adicionar um menu de navegação na página. Essa frase é:', opts:['Verdadeira','Falsa'], ans:0 },
+      { q:'Se usarmos três tags &lt;span&gt; consecutivas, como o conteúdo de cada tag será exibido na tela?', opts:['O conteúdo de cada &lt;span&gt; será exibido um ao lado do outro','O conteúdo de cada &lt;span&gt; será exibido em uma linha diferente','Apenas o conteúdo do primeiro &lt;span&gt; será exibido','Não é possível usar três tags &lt;span&gt; consecutivas'], ans:0 },
+      { q:'Com qual extensão você deve salvar um arquivo para indicar que ele é um arquivo HTML?', opts:['.js','.div','.html','.css'], ans:2 }
+    ]
+  },
+  'ca': {
+    title: 'Quiz — Caminhos Absolutos e Relativos',
+    vids: ['v-ca-01','v-ca-02','v-ca-03','v-ca-04','v-ca-05'],
+    questions: [
+      { q:'O que é um caminho absoluto?', opts:['Um caminho que é relativo ao diretório atual','Um caminho que é relativo ao diretório inicial do usuário','Um caminho que é especificado a partir da raiz do sistema de arquivos','Um caminho que é especificado a partir da pasta raiz do projeto'], ans:2 },
+      { q:'O que é um caminho relativo?', opts:['Um caminho que é especificado a partir da raiz do sistema de arquivos','Um caminho que é especificado a partir do diretório atual','Um caminho que é especificado a partir do diretório inicial do usuário','Um caminho que é especificado a partir da pasta raiz do projeto'], ans:1 }
+    ]
+  }
+};
+
+// Quiz Final N03
+const QF = [
+  { q:'O que significa a sigla HTML?', opts:['High-level Text Manipulation Language','Hyperlink and Text Management Language','Hyper Text Markup Language','Hyper Transfer Markup Language'], ans:2 },
+  { q:'O que compõe a anatomia de uma tag HTML?', opts:['Apenas o nome da tag','Apenas os atributos da tag','Nome da tag e atributos','Apenas o conteúdo da tag'], ans:2 },
+  { q:'O que significa o aninhamento de tags em HTML?', opts:['Colocar uma tag dentro de outra','Remover espaços entre as tags','Usar tags em linhas diferentes','Ignorar tags dentro de um bloco de código'], ans:0 },
+  { q:'O que são atributos globais em HTML?', opts:['Atributos exclusivos para elementos de formulário','Atributos relacionados à formatação de texto','Atributos específicos para imagens','Atributos que podem ser usados em qualquer elemento HTML'], ans:3 },
+  { q:'Como você cria um parágrafo em HTML?', opts:['&lt;paragraph&gt;','&lt;p&gt;','&lt;para&gt;','&lt;text&gt;'], ans:1 },
+  { q:'Qual é a tag HTML para inserir uma imagem?', opts:['&lt;image src="img.jpg" alt="..."&gt;','&lt;picture src="img.jpg" alt="..."&gt;','&lt;img src="img.jpg" alt="..."&gt;','&lt;figure src="img.jpg" alt="..."&gt;'], ans:2 },
+  { q:'Para o rodapé da página, qual tag é a mais apropriada?', opts:['&lt;main&gt;&lt;/main&gt;','&lt;footer&gt;&lt;/footer&gt;','&lt;aside&gt;&lt;/aside&gt;','&lt;rodape&gt;&lt;/rodape&gt;'], ans:1 },
+  { q:'Qual a diferença entre um seletor e uma propriedade no CSS?', opts:['Um seletor define o estilo, enquanto uma propriedade seleciona elementos.','Um seletor seleciona elementos HTML, enquanto uma propriedade define o estilo desses elementos.','Um seletor e uma propriedade são a mesma coisa.','Um seletor define a estrutura do site, enquanto uma propriedade define a aparência.'], ans:1 },
+  { q:'O que é a especificidade de um seletor?', opts:['A importância de um seletor na cascata de estilos.','A ordem em que os seletores são aplicados.','O número de elementos que um seletor seleciona.','O tipo de seletor que é usado.'], ans:0 },
+  { q:'O que é a propriedade margin?', opts:['Define a distância entre o elemento e outros elementos HTML.','Define a cor da margem de um elemento HTML.','Define o estilo da borda de um elemento HTML.','Define o tamanho da caixa de um elemento HTML.'], ans:0 },
+  { q:'Como definir a cor de fundo de um elemento HTML?', opts:['Usando a propriedade background-image.','Usando a propriedade background-color.','Usando a propriedade background-repeat.','Usando a propriedade background-position.'], ans:1 },
+  { q:'O que é a propriedade background-position?', opts:['Define a cor de fundo de um elemento HTML.','Define como a imagem de fundo é repetida.','Define a posição da imagem de fundo em um elemento HTML.','Define o tamanho da imagem de fundo.'], ans:2 }
+];
+
 // ===== STORAGE =====
 const SK='lira_v4';
-let st=(() => { try{return JSON.parse(localStorage.getItem(SK))||{};}catch{return{};} })();
+let st=(()=>{try{return JSON.parse(localStorage.getItem(SK))||{};}catch{return{};}})();
 function save(){localStorage.setItem(SK,JSON.stringify(st));}
-
-// ===== TOGGLE GENÉRICO =====
-function toggleEl(id){
-  const el=document.getElementById(id);
-  el.classList.toggle('open');
-}
 
 // ===== TABS =====
 function showPage(id,el){
@@ -686,392 +787,354 @@ function showPage(id,el){
   if(el)el.classList.add('active');
 }
 
+// ===== TOGGLES =====
+function toggleMod(id){document.getElementById(id).classList.toggle('open');}
+function toggleSfMain(id){document.getElementById(id).classList.toggle('open');}
+function toggleSfInner(id){document.getElementById(id).classList.toggle('open');}
+function toggleQi(id){
+  const el=document.getElementById(id);
+  if(el.classList.contains('locked'))return;
+  el.classList.toggle('open');
+}
+
 // ===== VÍDEOS =====
-function sv(e,id,state){
+function setVid(e,vidEl,state){
   e.stopPropagation();
-  const cur=st[id]||'n';
-  const ns=cur===state?'n':state;
+  const id=vidEl.id;
+  const cur=st[id]||'none';
+  const ns=(cur===state)?'none':state;
   st[id]=ns; save();
-  applyV(document.getElementById(id),ns);
-  updateAll();
-}
-function applyV(el,s){
-  if(!el)return;
-  el.classList.remove('vd','vr');
-  el.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('ad','ar'));
-  if(s==='d'){el.classList.add('vd');el.querySelectorAll('.vbtn')[0].classList.add('ad');}
-  if(s==='r'){el.classList.add('vr');el.querySelectorAll('.vbtn')[1].classList.add('ar');}
+  applyVidState(vidEl,ns);
+  updateProgress();
+  updateRevQueue();
+  updateAllMetas();
+  checkQuizUnlocks();
 }
 
-// ===== PROJETOS =====
-function toggleProj(elId,key){
-  const el=document.getElementById(elId);
-  el.classList.toggle('done');
-  st[key]=el.classList.contains('done');
-  save(); updateAll();
+function applyVidState(el,state){
+  el.classList.remove('v-done','v-rev');
+  const btns=el.querySelectorAll('.vbtn');
+  btns.forEach(b=>b.classList.remove('active-done','active-rev'));
+  if(state==='done'){el.classList.add('v-done');btns[0].classList.add('active-done');}
+  if(state==='rev'){el.classList.add('v-rev');btns[1].classList.add('active-rev');}
 }
 
-// ===== RESTORE =====
-document.querySelectorAll('.vid').forEach(v=>{ const s=st[v.id]||'n'; if(s!=='n')applyV(v,s); });
-if(st['desafio'])document.getElementById('pc-desafio')?.classList.add('done');
+// ===== PROJ =====
+function toggleProj(checkId,stKey){
+  const el=document.getElementById(checkId);
+  el.classList.toggle('checked');
+  st[stKey]=el.classList.contains('checked');
+  save(); updateProgress();
+}
 
-// ===== QUIZZES POR PASTA =====
-const QUIZZES = {
-  'qi0101': {
-    title:'Quiz — Primeiros Passos',
-    vidGroup:'vg0101',
-    total:7,
-    qs:[
-      {q:'O que significa a sigla HTML?',opts:['Hyper Text Markup Language','High-level Text Manipulation Language','Hyperlink and Text Management Language','Hyper Transfer Markup Language'],ans:0},
-      {q:'Como você adiciona um comentário em HTML?',opts:['// Este é um comentário','<!-- Este é um comentário -->','/ Este é um comentário /','** Este é um comentário **'],ans:1},
-      {q:'O que é o fluxo HTML?',opts:['A direção do vento na página','A ordem em que as tags são processadas e exibidas','Uma animação em HTML','Um tipo de layout específico'],ans:1},
-      {q:'Quais são os caracteres reservados em HTML?',opts:['@ e #','% e !','& e <','$ e *'],ans:2}
-    ]
-  },
-  'qi0102': {
-    title:'Quiz — Atributos',
-    vidGroup:'vg0102',
-    total:7,
-    qs:[
-      {q:'O que são atributos em HTML?',opts:['Elementos HTML especiais','Informações adicionais sobre tags','Tags específicas para formatação','Nomes de classes em CSS'],ans:1},
-      {q:'O que o atributo "class" faz em HTML?',opts:['Adiciona uma classe à tag','Define o conteúdo da tag','Especifica a posição da tag na página','Adiciona um comentário à tag'],ans:0},
-      {q:'O que são atributos booleanos em HTML?',opts:['Atributos que aceitam apenas valores booleanos (true/false)','Atributos específicos para formatação de texto','Atributos que definem classes em elementos HTML','Atributos que controlam o fluxo de execução do JavaScript'],ans:0},
-      {q:'O que são atributos globais em HTML?',opts:['Atributos exclusivos para elementos de formulário','Atributos relacionados à formatação de texto','Atributos que podem ser usados em qualquer elemento HTML','Atributos específicos para imagens'],ans:2},
-      {q:'Como você define uma classe em um elemento HTML?',opts:['<div class="minha-classe">','<div style="minha-classe">','<div id="minha-classe">','<div nome="minha-classe">'],ans:0}
-    ]
-  },
-  'qi0103': {
-    title:'Quiz — Elementos de Conteúdo',
-    vidGroup:'vg0103',
-    total:7,
-    qs:[
-      {q:'O que é semântica em HTML?',opts:['Codificar páginas usando apenas números','A prática de atribuir significado estruturado aos elementos HTML para melhorar a compreensão do conteúdo','Um estilo de formatação de texto','A capacidade de adicionar animações em elementos HTML'],ans:1},
-      {q:'Qual elemento HTML é usado para criar um título principal?',opts:['<header>','<h1>','<title>','<main>'],ans:1},
-      {q:'Como você cria uma lista não ordenada em HTML?',opts:['<ul>','<list>','<ol>','<ordered>'],ans:0},
-      {q:'Como você cria um hiperlink em HTML?',opts:['<link src="url">','<hyperlink>Link</hyperlink>','<href="url">Link</href>','<a href="url">Link Text</a>'],ans:3},
-      {q:'Qual é a tag HTML para inserir uma imagem?',opts:['<img src="imagem.jpg" alt="...">','<image src="imagem.jpg" alt="...">','<picture src="imagem.jpg" alt="...">','<figure src="imagem.jpg" alt="...">'],ans:0}
-    ]
-  },
-  'qi0104': {
-    title:'Quiz — Elementos Estruturais',
-    vidGroup:'vg0104',
-    total:6,
-    qs:[
-      {q:'Para adicionar uma informação no rodapé qual tag é a mais apropriada?',opts:['<main></main>','<aside></aside>','<footer></footer>','<rodape></rodape>'],ans:2},
-      {q:'A tag <nav> é utilizada para adicionar um menu de navegação. Essa frase é:',opts:['Verdadeira','Falsa'],ans:0},
-      {q:'Se usarmos três <span> consecutivas, como o conteúdo será exibido?',opts:['Um ao lado do outro','Em linhas diferentes','Apenas o primeiro é exibido','Não é possível usar três <span> consecutivas'],ans:0},
-      {q:'Com qual extensão salvar um arquivo HTML?',opts:['.js','.div','.html','.css'],ans:2}
-    ]
-  },
-  'qi0105': {
-    title:'Quiz — Caminhos Absolutos e Relativos',
-    vidGroup:'vg0105',
-    total:5,
-    qs:[
-      {q:'O que é um caminho absoluto?',opts:['Um caminho relativo ao diretório atual','Um caminho relativo ao diretório inicial do usuário','Um caminho especificado a partir da raiz do sistema de arquivos','Um caminho especificado a partir da pasta raiz do projeto'],ans:2},
-      {q:'O que é um caminho relativo?',opts:['Um caminho especificado a partir da raiz do sistema de arquivos','Um caminho especificado a partir do diretório atual','Um caminho especificado a partir do diretório inicial do usuário','Um caminho especificado a partir da pasta raiz do projeto'],ans:1}
-    ]
-  },
-  'qi0201': {
-    title:'Quiz — Conhecendo o CSS',
-    vidGroup:'vg0201',
-    total:10,
-    qs:[
-      {q:'Qual a sintaxe básica de uma regra CSS?',opts:['Seletor { propriedade: valor; }','Seletor (propriedade: valor)','Seletor { propriedade }','Seletor (propriedade)'],ans:0},
-      {q:'O que são comentários em CSS?',opts:['Instruções que definem a aparência de um site','Instruções que são ignoradas pelo navegador','Instruções que definem o comportamento de um site','Instruções que definem a estrutura de um site'],ans:1},
-      {q:'Qual a diferença entre um seletor e uma propriedade?',opts:['Seletor seleciona elementos HTML; propriedade define o estilo','Seletor define o estilo; propriedade seleciona elementos','São a mesma coisa','Seletor define estrutura; propriedade define aparência'],ans:0},
-      {q:'Qual a diferença entre id e classe?',opts:['id identifica um grupo; classe identifica um único elemento','São a mesma coisa','id define estrutura; classe define aparência','id identifica um único elemento; classe identifica um grupo'],ans:3}
-    ]
-  },
-  'qi0202': {
-    title:'Quiz — Box Model',
-    vidGroup:'vg0202',
-    total:9,
-    qs:[
-      {q:'Quais são as partes do CSS Box Model?',opts:['Conteúdo, borda, margem e padding','Apenas conteúdo, borda e margem','Apenas conteúdo e borda','Apenas o conteúdo'],ans:0},
-      {q:'O que é a propriedade margin?',opts:['Define a cor da margem','Define o estilo da borda','Define a distância entre o elemento e outros elementos HTML','Define o tamanho da caixa'],ans:2},
-      {q:'O que é a propriedade padding?',opts:['Define a cor do padding','Define o estilo da borda','Define o tamanho da caixa','Define a distância entre o conteúdo e a borda do elemento'],ans:3},
-      {q:'Qual a diferença entre margin-top e margin-bottom?',opts:['margin-top define margem superior; margin-bottom define margem inferior','margin-top define margem esquerda; margin-bottom define margem direita','margin-top define superior e inferior; margin-bottom define esquerda e direita'],ans:0}
-    ]
-  },
-  'qi0203': {
-    title:'Quiz — Fontes e Textos',
-    vidGroup:'vg0203',
-    total:9,
-    qs:[
-      {q:'Qual propriedade define a família da fonte?',opts:['font-size','font-weight','font-family','font-style'],ans:2},
-      {q:'Como especificar a família da fonte usando nomes genéricos?',opts:['Usando aspas simples ou duplas','Usando a palavra-chave serif','Usando a palavra-chave sans-serif','Usando aspas e as palavras-chave serif, sans-serif, monospace ou cursive'],ans:3},
-      {q:'O que é a propriedade font-size?',opts:['Define o estilo da fonte','Define o peso da fonte','Define o tamanho da fonte','Define a família da fonte'],ans:2},
-      {q:'O que é a propriedade font-weight?',opts:['Define o estilo da fonte','Define o peso da fonte','Define o tamanho da fonte','Define a família da fonte'],ans:1}
-    ]
-  },
-  'qi0204': {
-    title:'Quiz — Cores e Fundos',
-    vidGroup:'vg0204',
-    total:5,
-    qs:[
-      {q:'Como definir a cor de fundo de um elemento HTML?',opts:['Usando background-image','Usando background-repeat','Usando background-position','Usando background-color'],ans:3},
-      {q:'O que é a propriedade background-image?',opts:['Define a cor de fundo','Define o estilo da borda','Define a imagem de fundo de um elemento HTML','Define o tamanho da fonte'],ans:2},
-      {q:'O que é a propriedade background-repeat?',opts:['Define a cor de fundo','Define como a imagem de fundo é repetida','Define o tamanho da imagem de fundo','Define a posição da imagem de fundo'],ans:1},
-      {q:'O que é a propriedade background-position?',opts:['Define a cor de fundo','Define como a imagem de fundo é repetida','Define a posição da imagem de fundo em um elemento HTML','Define o tamanho da imagem de fundo'],ans:2}
-    ]
-  }
+// ===== RESTAURAR =====
+document.querySelectorAll('.vid').forEach(v=>{
+  const s=st[v.id]||'none';
+  if(s!=='none')applyVidState(v,s);
+});
+if(st['desafio-done'])document.getElementById('desafio-check')?.classList.add('checked');
+
+// ===== PROGRESSO =====
+function updateProgress(){
+  const vids=document.querySelectorAll('.vid');
+  const done=[...vids].filter(v=>st[v.id]==='done').length;
+  const rev=[...vids].filter(v=>st[v.id]==='rev').length;
+  const total=vids.length;
+  const pct=total>0?Math.round((done/total)*100):0;
+  const circ=document.getElementById('progCircle');
+  const c=150.8;
+  circ.style.strokeDashoffset=c-(c*pct/100);
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('progBar').style.width=pct+'%';
+  const t=document.getElementById('progTitle');
+  const d=document.getElementById('progDesc');
+  if(pct===0){t.textContent='Vamos começar!';d.textContent='N01 e N02 feitos. Agora: N03 — comece pelo primeiro vídeo.';}
+  else if(pct<25){t.textContent='Início sólido 💪';d.textContent=`${done} vídeos assistidos${rev>0?` · ${rev} na fila de revisão`:''}. Continua!`;}
+  else if(pct<60){t.textContent='Na metade do caminho!';d.textContent=`${done} de ${total} vídeos feitos. Mantém o ritmo.`;}
+  else if(pct<100){t.textContent='Quase lá! 🔥';d.textContent=`${done} de ${total} vídeos. Falta pouco.`;}
+  else{t.textContent='🎉 N03 completo!';d.textContent='Todos os vídeos assistidos. Hora do Quiz Final!';}
+}
+
+// ===== METAS DAS PASTAS =====
+function updateAllMetas(){
+  const groups={
+    'sfi-pp':['v-pp-01','v-pp-02','v-pp-03','v-pp-04','v-pp-05','v-pp-06','v-pp-07'],
+    'sfi-at':['v-at-01','v-at-02','v-at-03','v-at-04','v-at-05','v-at-06','v-at-07'],
+    'sfi-ec':['v-ec-01','v-ec-02','v-ec-03','v-ec-04','v-ec-05','v-ec-06','v-ec-07'],
+    'sfi-ee':['v-ee-01','v-ee-02','v-ee-03','v-ee-04','v-ee-05','v-ee-06'],
+    'sfi-ca':['v-ca-01','v-ca-02','v-ca-03','v-ca-04','v-ca-05'],
+    'sfi-css':['v-css-01','v-css-02','v-css-03','v-css-04','v-css-05','v-css-06','v-css-07','v-css-08','v-css-09','v-css-10'],
+    'sfi-bm':['v-bm-01','v-bm-02','v-bm-03','v-bm-04','v-bm-05','v-bm-06','v-bm-07','v-bm-08','v-bm-09'],
+    'sfi-ft':['v-ft-01','v-ft-02','v-ft-03','v-ft-04','v-ft-05','v-ft-06','v-ft-07','v-ft-08','v-ft-09'],
+    'sfi-cf':['v-cf-01','v-cf-02','v-cf-03','v-cf-04','v-cf-05']
+  };
+  Object.entries(groups).forEach(([sfId,vids])=>{
+    const done=vids.filter(id=>st[id]==='done').length;
+    const meta=document.getElementById(sfId+'-meta');
+    if(meta)meta.textContent=`${done}/${vids.length}`;
+  });
+  // Metas das SF principais
+  const sfm01vids=['v-pp-01','v-pp-02','v-pp-03','v-pp-04','v-pp-05','v-pp-06','v-pp-07','v-at-01','v-at-02','v-at-03','v-at-04','v-at-05','v-at-06','v-at-07','v-ec-01','v-ec-02','v-ec-03','v-ec-04','v-ec-05','v-ec-06','v-ec-07','v-ee-01','v-ee-02','v-ee-03','v-ee-04','v-ee-05','v-ee-06','v-ca-01','v-ca-02','v-ca-03','v-ca-04','v-ca-05'];
+  const sfm02vids=['v-css-01','v-css-02','v-css-03','v-css-04','v-css-05','v-css-06','v-css-07','v-css-08','v-css-09','v-css-10','v-bm-01','v-bm-02','v-bm-03','v-bm-04','v-bm-05','v-bm-06','v-bm-07','v-bm-08','v-bm-09','v-ft-01','v-ft-02','v-ft-03','v-ft-04','v-ft-05','v-ft-06','v-ft-07','v-ft-08','v-ft-09','v-cf-01','v-cf-02','v-cf-03','v-cf-04','v-cf-05'];
+  const d1=sfm01vids.filter(id=>st[id]==='done').length;
+  const d2=sfm02vids.filter(id=>st[id]==='done').length;
+  const m1=document.getElementById('sfm01-meta');if(m1)m1.textContent=`${d1}/${sfm01vids.length} vídeos assistidos`;
+  const m2=document.getElementById('sfm02-meta');if(m2)m2.textContent=`${d2}/${sfm02vids.length} vídeos assistidos`;
+}
+
+// ===== UNLOCK QUIZZES =====
+const quizMap={
+  'pp':['v-pp-01','v-pp-02','v-pp-03','v-pp-04','v-pp-05','v-pp-06','v-pp-07'],
+  'at':['v-at-01','v-at-02','v-at-03','v-at-04','v-at-05','v-at-06','v-at-07'],
+  'ec':['v-ec-01','v-ec-02','v-ec-03','v-ec-04','v-ec-05','v-ec-06','v-ec-07'],
+  'ee':['v-ee-01','v-ee-02','v-ee-03','v-ee-04','v-ee-05','v-ee-06'],
+  'ca':['v-ca-01','v-ca-02','v-ca-03','v-ca-04','v-ca-05']
 };
 
-// Estado dos quizzes inline
+function checkQuizUnlocks(){
+  Object.entries(quizMap).forEach(([key,vids])=>{
+    const allDone=vids.every(id=>st[id]==='done');
+    const qi=document.getElementById('qi-'+key);
+    const lock=document.getElementById('qi-'+key+'-lock');
+    if(!qi)return;
+    if(allDone&&qi.classList.contains('locked')){
+      qi.classList.remove('locked');
+      qi.classList.add('unlocked');
+      if(lock)lock.textContent='✅ Desbloqueado!';
+      buildInlineQuiz(key);
+    }else if(!allDone){
+      if(lock)lock.textContent='Conclua todos os vídeos para desbloquear';
+    }
+  });
+}
+
+// ===== BUILD QUIZ INLINE =====
 const qiState={};
 
-function isGroupDone(groupId, total){
-  const vids=document.querySelectorAll(`#${groupId} .vid`);
-  const done=[...vids].filter(v=>st[v.id]==='d').length;
-  return done>=total;
-}
-
-function renderQuizInline(containerId){
-  const cfg=QUIZZES[containerId];
-  if(!cfg)return;
-  const cont=document.getElementById(containerId);
-  if(!cont)return;
-  const done=isGroupDone(cfg.vidGroup,cfg.total);
-  if(!done){
-    cont.innerHTML=`<div class="quiz-locked" style="margin-top:10px;">
-      <div class="quiz-locked-icon">🔒</div>
-      <div class="quiz-locked-info">
-        <div class="quiz-locked-title">${cfg.title}</div>
-        <div class="quiz-locked-desc">Conclua todos os vídeos desta pasta (✅) para desbloquear o quiz.</div>
+function buildInlineQuiz(key){
+  const body=document.getElementById('qi-'+key+'-body');
+  if(!body)return;
+  const qz=QUIZZES[key];
+  qiState[key]={answers:new Array(qz.questions.length).fill(null),done:false};
+  body.innerHTML=qz.questions.map((q,i)=>`
+    <div class="q-card" id="qi-${key}-qc${i}">
+      <div class="q-num">Questão ${i+1} de ${qz.questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-opts">${q.opts.map((o,j)=>`
+        <div class="q-opt" id="qi-${key}-o${i}-${j}" onclick="selectQiOpt('${key}',${i},${j})">
+          <div class="q-marker">${String.fromCharCode(65+j)}</div>
+          <span>${o}</span>
+        </div>`).join('')}
       </div>
+      <div class="q-feedback" id="qi-${key}-fb${i}"></div>
+    </div>`).join('')+`
+    <div class="quiz-actions">
+      <button class="qbtn qbtn-p" onclick="submitQi('${key}')">Ver resultado</button>
+      <button class="qbtn qbtn-s" onclick="resetQi('${key}')">Reiniciar</button>
+    </div>
+    <div class="quiz-result" id="qi-${key}-result">
+      <div class="qr-score" id="qi-${key}-score">0/${qz.questions.length}</div>
+      <div class="qr-label" id="qi-${key}-label">Resultado</div>
+      <div class="qr-row">
+        <div class="qr-stat ok"><div class="n" id="qi-${key}-correct">0</div><div class="l">Acertos</div></div>
+        <div class="qr-stat nok"><div class="n" id="qi-${key}-wrong">0</div><div class="l">Erros</div></div>
+        <div class="qr-stat"><div class="n" id="qi-${key}-pct">0%</div><div class="l">Aproveit.</div></div>
+      </div>
+      <div id="qi-${key}-missed"></div>
     </div>`;
-    return;
-  }
-  if(!qiState[containerId]){
-    qiState[containerId]={answers:new Array(cfg.qs.length).fill(null),done:false};
-  }
-  const qs=cfg.qs;
-  const qst=qiState[containerId];
-  let html=`<div class="quiz-unlocked"><div class="quiz-unlocked-hdr" onclick="toggleQI('qi-inner-${containerId}')"><span class="quiz-ul-icon">🧠</span><span class="quiz-ul-title">${cfg.title} — ${qs.length} questões</span><span class="quiz-ul-chev quiz-qs" id="qi-chev-${containerId}">▾</span></div><div class="quiz-body" id="qi-inner-${containerId}" style="display:none;">`;
-  qs.forEach((q,i)=>{
-    const locked=qst.done?'qlocked':'';
-    const cardClass=qst.done?(qst.answers[i]===q.ans?'qok':'qnok'):'';
-    html+=`<div class="qcard ${cardClass}" id="${containerId}-qc${i}"><div class="qnum">Questão ${i+1}</div><div class="qtxt">${q.q}</div><div class="qopts">`;
-    q.opts.forEach((o,j)=>{
-      let cls=locked;
-      if(qst.done){
-        if(j===q.ans)cls+=' qcorr';
-        else if(j===qst.answers[i]&&j!==q.ans)cls+=' qwrong';
-      } else if(qst.answers[i]===j) cls+=' qsel';
-      const mark=qst.done?(j===q.ans?'✓':j===qst.answers[i]?'✗':String.fromCharCode(65+j)):String.fromCharCode(65+j);
-      html+=`<div class="qopt ${cls}" onclick="selectQI('${containerId}',${i},${j})"><div class="qmark">${mark}</div><span>${o}</span></div>`;
-    });
-    const fb=qst.done?(qst.answers[i]===q.ans?'<div class="qfb ok show">✓ Correto!</div>':`<div class="qfb nok show">✗ Correta: ${String.fromCharCode(65+q.ans)} — ${q.opts[q.ans]}</div>`):'';
-    html+=`</div>${fb}</div>`;
+}
+
+function selectQiOpt(key,q,opt){
+  if(qiState[key]?.done)return;
+  qiState[key].answers[q]=opt;
+  const qz=QUIZZES[key];
+  qz.questions[q].opts.forEach((_,j)=>{
+    document.getElementById(`qi-${key}-o${q}-${j}`)?.classList.remove('selected');
   });
-  if(!qst.done){
-    html+=`<div class="quiz-acts"><button class="qbtn qbp" onclick="submitQI('${containerId}')">Ver resultado</button><button class="qbtn qbs" onclick="resetQI('${containerId}')">Reiniciar</button></div>`;
-  } else {
-    const c=qst.answers.filter((a,i)=>a===qs[i].ans).length;
-    const pct=Math.round(c/qs.length*100);
-    const lbl=pct===100?'🎉 Perfeito!':pct>=75?'👍 Bom! Revise os erros.':'🔁 Revise antes de avançar.';
-    html+=`<div class="qresult show" style="margin-top:10px;"><div class="qr-score">${c}/${qs.length}</div><div class="qr-lbl">${lbl} (${pct}%)</div><div class="quiz-acts" style="justify-content:center;margin-top:10px;"><button class="qbtn qbs" onclick="resetQI('${containerId}')">Reiniciar</button></div></div>`;
-  }
-  html+=`</div></div>`;
-  cont.innerHTML=`<div style="margin-top:10px;">${html}</div>`;
+  document.getElementById(`qi-${key}-o${q}-${opt}`)?.classList.add('selected');
 }
 
-function toggleQI(id){
-  const el=document.getElementById(id);
-  if(el){el.style.display=el.style.display==='none'?'block':'none';}
+function submitQi(key){
+  const qs=qiState[key];
+  const qz=QUIZZES[key];
+  if(qs.answers.some(a=>a===null)){alert('Responda todas as questões!');return;}
+  qs.done=true;
+  let correct=0;const missed=[];
+  qz.questions.forEach((q,i)=>{
+    const ua=qs.answers[i];
+    const card=document.getElementById(`qi-${key}-qc${i}`);
+    const fb=document.getElementById(`qi-${key}-fb${i}`);
+    q.opts.forEach((_,j)=>{
+      const el=document.getElementById(`qi-${key}-o${i}-${j}`);
+      if(!el)return;
+      el.classList.add('locked');el.classList.remove('selected');
+      if(j===q.ans)el.classList.add('correct-opt');
+      else if(j===ua)el.classList.add('wrong-opt');
+    });
+    if(ua===q.ans){correct++;if(card)card.classList.add('correct');if(fb){fb.className='q-feedback show ok';fb.textContent='✓ Correto!';}}
+    else{if(card)card.classList.add('wrong');if(fb){fb.className='q-feedback show nok';fb.textContent=`✗ Correto: ${String.fromCharCode(65+q.ans)}`;} missed.push(`Q${i+1}: ${q.q.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}`);}
+  });
+  const pct=Math.round((correct/qz.questions.length)*100);
+  const rs=document.getElementById(`qi-${key}-result`);
+  if(rs){rs.classList.add('show');}
+  const sc=document.getElementById(`qi-${key}-score`);if(sc)sc.textContent=`${correct}/${qz.questions.length}`;
+  const cr=document.getElementById(`qi-${key}-correct`);if(cr)cr.textContent=correct;
+  const wr=document.getElementById(`qi-${key}-wrong`);if(wr)wr.textContent=qz.questions.length-correct;
+  const pc=document.getElementById(`qi-${key}-pct`);if(pc)pc.textContent=pct+'%';
+  const lb=document.getElementById(`qi-${key}-label`);
+  if(lb)lb.textContent=pct===100?'🎉 Perfeito!':pct>=75?'👍 Bom! Revise os erros.':pct>=50?'⚠️ Metade certa. Revise.':'🔁 Recomendo rever esta pasta.';
+  const ms=document.getElementById(`qi-${key}-missed`);
+  if(ms&&missed.length>0)ms.innerHTML=`<div class="qr-missed-title">Para revisar</div>${missed.map(m=>`<div class="qr-missed-item">🔴 ${m}</div>`).join('')}`;
 }
 
-function selectQI(cid,qi,oi){
-  if(!qiState[cid]||qiState[cid].done)return;
-  qiState[cid].answers[qi]=oi;
-  renderQuizInline(cid);
-  document.getElementById(`${cid}-inner`);
-  // Reopen
-  const inner=document.getElementById(`qi-inner-${cid}`);
-  if(inner)inner.style.display='block';
-}
-
-function submitQI(cid){
-  const cfg=QUIZZES[cid];
-  if(!qiState[cid])return;
-  if(qiState[cid].answers.some(a=>a===null)){alert('Responda todas as questões!');return;}
-  qiState[cid].done=true;
-  renderQuizInline(cid);
-  const inner=document.getElementById(`qi-inner-${cid}`);
-  if(inner)inner.style.display='block';
-}
-
-function resetQI(cid){
-  const cfg=QUIZZES[cid];
-  if(!cfg)return;
-  qiState[cid]={answers:new Array(cfg.qs.length).fill(null),done:false};
-  renderQuizInline(cid);
-  const inner=document.getElementById(`qi-inner-${cid}`);
-  if(inner)inner.style.display='block';
+function resetQi(key){
+  qiState[key]={answers:new Array(QUIZZES[key].questions.length).fill(null),done:false};
+  buildInlineQuiz(key);
 }
 
 // ===== QUIZ FINAL =====
-const QFINAL=[
-  {q:'O que significa a sigla HTML?',opts:['High-level Text Manipulation Language','Hyperlink and Text Management Language','Hyper Text Markup Language','Hyper Transfer Markup Language'],ans:2},
-  {q:'O que compõe a anatomia de uma tag HTML?',opts:['Apenas o nome da tag','Apenas os atributos','Nome da tag e atributos','Apenas o conteúdo'],ans:2},
-  {q:'O que significa o aninhamento de tags em HTML?',opts:['Colocar uma tag dentro de outra','Remover espaços entre as tags','Usar tags em linhas diferentes','Ignorar tags dentro de um bloco de código'],ans:0},
-  {q:'O que são atributos globais em HTML?',opts:['Atributos exclusivos para formulários','Atributos de formatação de texto','Atributos específicos para imagens','Atributos que podem ser usados em qualquer elemento HTML'],ans:3},
-  {q:'Como você cria um parágrafo em HTML?',opts:['<paragraph>','<p>','<para>','<text>'],ans:1},
-  {q:'Qual é a tag HTML para inserir uma imagem?',opts:['<image src="img.jpg" alt="...">','<picture src="img.jpg" alt="...">','<img src="img.jpg" alt="...">','<figure src="img.jpg" alt="...">'],ans:2},
-  {q:'Para o rodapé da página, qual tag é a mais apropriada?',opts:['<main></main>','<footer></footer>','<aside></aside>','<rodape></rodape>'],ans:1},
-  {q:'Qual a diferença entre seletor e propriedade no CSS?',opts:['Seletor define estilo; propriedade seleciona elementos','Seletor seleciona elementos; propriedade define o estilo','São a mesma coisa','Seletor define estrutura; propriedade define aparência'],ans:1},
-  {q:'O que é a especificidade de um seletor?',opts:['A importância de um seletor na cascata de estilos','A ordem em que os seletores são aplicados','O número de elementos que um seletor seleciona','O tipo de seletor utilizado'],ans:0},
-  {q:'O que é a propriedade margin?',opts:['Define a distância entre o elemento e outros elementos HTML','Define a cor da margem','Define o estilo da borda','Define o tamanho da caixa'],ans:0},
-  {q:'Como definir a cor de fundo de um elemento HTML?',opts:['background-image','background-color','background-repeat','background-position'],ans:1},
-  {q:'O que é a propriedade background-position?',opts:['Define a cor de fundo','Define como a imagem de fundo é repetida','Define a posição da imagem de fundo','Define o tamanho da imagem de fundo'],ans:2}
-];
-let qfAnswers=new Array(QFINAL.length).fill(null);
-let qfDone=false;
+let qfAnswers=new Array(QF.length).fill(null),qfDone=false;
 
-function buildFinal(){
-  const c=document.getElementById('qFinal');
-  c.innerHTML=QFINAL.map((q,i)=>`
-    <div class="qcard" id="qfc${i}">
-      <div class="qnum">Questão ${i+1} de ${QFINAL.length}</div>
-      <div class="qtxt">${q.q}</div>
-      <div class="qopts">${q.opts.map((o,j)=>`
-        <div class="qopt" id="qfo${i}-${j}" onclick="selFinal(${i},${j})">
-          <div class="qmark">${String.fromCharCode(65+j)}</div><span>${o}</span>
+function buildQF(){
+  const c=document.getElementById('qfQuestions');
+  c.innerHTML=QF.map((q,i)=>`
+    <div class="q-card" id="qfc${i}">
+      <div class="q-num">Questão ${i+1} de ${QF.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-opts">${q.opts.map((o,j)=>`
+        <div class="q-opt" id="qfo${i}-${j}" onclick="selectQF(${i},${j})">
+          <div class="q-marker">${String.fromCharCode(65+j)}</div><span>${o}</span>
         </div>`).join('')}
       </div>
-      <div class="qfb" id="qff${i}"></div>
+      <div class="q-feedback" id="qff${i}"></div>
     </div>`).join('');
 }
 
-function selFinal(qi,oi){
+function selectQF(q,opt){
   if(qfDone)return;
-  qfAnswers[qi]=oi;
-  QFINAL[qi].opts.forEach((_,j)=>document.getElementById(`qfo${qi}-${j}`)?.classList.remove('qsel'));
-  document.getElementById(`qfo${qi}-${oi}`)?.classList.add('qsel');
+  qfAnswers[q]=opt;
+  QF[q].opts.forEach((_,j)=>document.getElementById(`qfo${q}-${j}`)?.classList.remove('selected'));
+  document.getElementById(`qfo${q}-${opt}`)?.classList.add('selected');
 }
 
-function submitFinal(){
+function submitQF(){
   if(qfAnswers.some(a=>a===null)){alert('Responda todas as questões!');return;}
-  qfDone=true;
-  let correct=0; const missed=[];
-  QFINAL.forEach((q,i)=>{
+  qfDone=true;let correct=0;const missed=[];
+  QF.forEach((q,i)=>{
     const ua=qfAnswers[i];
     const card=document.getElementById(`qfc${i}`);
     const fb=document.getElementById(`qff${i}`);
     q.opts.forEach((_,j)=>{
       const el=document.getElementById(`qfo${i}-${j}`);
-      el.classList.add('qlocked'); el.classList.remove('qsel');
-      if(j===q.ans)el.classList.add('qcorr');
-      else if(j===ua)el.classList.add('qwrong');
+      if(!el)return;
+      el.classList.add('locked');el.classList.remove('selected');
+      if(j===q.ans)el.classList.add('correct-opt');
+      else if(j===ua)el.classList.add('wrong-opt');
     });
-    if(ua===q.ans){correct++;card.classList.add('qok');fb.className='qfb ok show';fb.textContent='✓ Correto!';}
-    else{card.classList.add('qnok');fb.className='qfb nok show';fb.textContent=`✗ Correta: ${String.fromCharCode(65+q.ans)} — ${q.opts[q.ans]}`;missed.push(`Q${i+1}: ${q.q}`);}
+    if(ua===q.ans){correct++;if(card)card.classList.add('correct');if(fb){fb.className='q-feedback show ok';fb.textContent='✓ Correto!';}}
+    else{if(card)card.classList.add('wrong');if(fb){fb.className='q-feedback show nok';fb.textContent=`✗ Correto: ${String.fromCharCode(65+q.ans)}`;} missed.push(`Q${i+1}: ${q.q.replace(/&lt;/g,'<').replace(/&gt;/g,'>')}`);}
   });
-  const pct=Math.round(correct/QFINAL.length*100);
-  document.getElementById('qfs').textContent=`${correct}/${QFINAL.length}`;
-  document.getElementById('qfc').textContent=correct;
-  document.getElementById('qfw').textContent=QFINAL.length-correct;
-  document.getElementById('qfp').textContent=pct+'%';
-  document.getElementById('qfl').textContent=pct===100?'🎉 Perfeito! N03 dominado.':pct>=75?'👍 Bom resultado! Revise os erros.':pct>=50?'⚠️ Metade certa. Revise o módulo.':'🔁 Recomendo revisar o N03.';
-  document.getElementById('qfm').innerHTML=missed.length>0?`<div class="qr-missed-title">Questões para revisar</div>${missed.map(m=>`<div class="qr-miss-item">🔴 ${m}</div>`).join('')}`:'';
-  document.getElementById('qFinalResult').classList.add('show');
-  document.getElementById('qFinalResult').scrollIntoView({behavior:'smooth'});
+  const pct=Math.round((correct/QF.length)*100);
+  document.getElementById('qfScore').textContent=`${correct}/${QF.length}`;
+  document.getElementById('qfCorrect').textContent=correct;
+  document.getElementById('qfWrong').textContent=QF.length-correct;
+  document.getElementById('qfPct').textContent=pct+'%';
+  document.getElementById('qfLabel').textContent=pct===100?'🎉 Perfeito! N03 dominado.':pct>=75?'👍 Bom resultado! Revise os erros.':pct>=50?'⚠️ Metade certa. Vale revisar o módulo.':'🔁 Recomendo revisar o N03 antes de avançar.';
+  const ms=document.getElementById('qfMissed');
+  if(ms)ms.innerHTML=missed.length>0?`<div class="qr-missed-title">Para revisar</div>${missed.map(m=>`<div class="qr-missed-item">🔴 ${m}</div>`).join('')}`:'';
+  document.getElementById('qfResult').classList.add('show');
+  document.getElementById('qfResult').scrollIntoView({behavior:'smooth'});
 }
 
-function resetFinal(){
-  qfAnswers=new Array(QFINAL.length).fill(null); qfDone=false;
-  document.getElementById('qFinalResult').classList.remove('show');
-  buildFinal();
+function resetQF(){
+  qfAnswers=new Array(QF.length).fill(null);qfDone=false;
+  document.getElementById('qfResult').classList.remove('show');
+  buildQF();
 }
-buildFinal();
 
-// ===== PROGRESSO + QUIZZES + FILA =====
-function updateAll(){
-  // Progresso
-  const vids=document.querySelectorAll('.vid');
-  const done=[...vids].filter(v=>st[v.id]==='d').length;
-  const total=vids.length;
-  const pct=total>0?Math.round(done/total*100):0;
-  const C=138.2;
-  document.getElementById('pCirc').style.strokeDashoffset=C-(C*pct/100);
-  document.getElementById('pPct').textContent=pct+'%';
-  document.getElementById('pBar').style.width=pct+'%';
-  const t=document.getElementById('pTitle');
-  const d=document.getElementById('pDesc');
-  if(pct===0){t.textContent='Vamos começar!';d.textContent='N01 e N02 feitos. Comece pelo primeiro vídeo do N03.';}
-  else if(pct<30){t.textContent='Início sólido 💪';d.textContent=`${done} vídeos assistidos. Continua!`;}
-  else if(pct<60){t.textContent='Na metade do caminho!';d.textContent=`${done} de ${total} vídeos feitos.`;}
-  else if(pct<100){t.textContent='Quase lá! 🔥';d.textContent=`${done} de ${total}. Falta pouco.`;}
-  else{t.textContent='🎉 N03 completo!';d.textContent='Todos os vídeos feitos. Hora do quiz final!';}
-
-  // Contadores pasta
-  const groups={
-    'cnt0101':['vg0101',7],'cnt0102':['vg0102',7],'cnt0103':['vg0103',7],
-    'cnt0104':['vg0104',6],'cnt0105':['vg0105',5],
-    'cnt0201':['vg0201',10],'cnt0202':['vg0202',9],'cnt0203':['vg0203',9],'cnt0204':['vg0204',5]
-  };
-  Object.entries(groups).forEach(([cntId,[grpId,tot]])=>{
-    const el=document.getElementById(cntId);
-    if(!el)return;
-    const vg=document.getElementById(grpId);
-    if(!vg)return;
-    const d=[...vg.querySelectorAll('.vid')].filter(v=>st[v.id]==='d').length;
-    el.textContent=`${d}/${tot}`;
-    el.style.background=d>=tot?'#34d39920':d>0?'#7c6af720':'';
-    el.style.color=d>=tot?'var(--done)':d>0?'var(--accent)':'';
-  });
-
-  // Quizzes inline
-  Object.keys(QUIZZES).forEach(id=>renderQuizInline(id));
-
-  // Fila revisão
-  const revVids=[...document.querySelectorAll('.vid')].filter(v=>st[v.id]==='r');
-  const rq=document.getElementById('revQ');
-  const ri=document.getElementById('revItems');
-  document.getElementById('revCount').textContent=revVids.length>0?`(${revVids.length})`:'';
-  if(revVids.length===0){rq.classList.remove('on');ri.innerHTML='';return;}
-  rq.classList.add('on');
-  ri.innerHTML=revVids.map(v=>{
-    const pf=v.closest('.pf');
-    const sf=v.closest('.sf');
-    const pfName=pf?.querySelector('.pf-lbl')?.textContent||'';
-    const sfName=sf?.querySelector('.sf-lbl')?.textContent||'';
-    return `<div class="revq-item">
-      <div class="revq-name"><strong>${v.querySelector('.vid-title').textContent}</strong>${pfName} · ${sfName}</div>
-      <button class="revq-clr" onclick="clrRev('${v.id}')">Limpar 🔴</button>
+// ===== FILA DE REVISÃO =====
+function updateRevQueue(){
+  const queue=document.getElementById('revQueue');
+  const items=document.getElementById('revItems');
+  const revVids=[...document.querySelectorAll('.vid')].filter(v=>st[v.id]==='rev');
+  if(revVids.length===0){queue.classList.remove('visible');items.innerHTML='';return;}
+  queue.classList.add('visible');
+  items.innerHTML=revVids.map(v=>{
+    const sfTitle=v.closest('.sf-inner')?.querySelector('.sf-inner-title')?.textContent?.trim()||
+                  v.closest('.sf-main')?.querySelector('.sf-main-title span')?.textContent?.trim()||'';
+    return `<div class="rev-item">
+      <div class="rev-item-name"><strong>${v.querySelector('.vid-title').textContent}</strong>${sfTitle}</div>
+      <button class="rev-item-clear" onclick="clearRev('${v.id}')">Limpar 🔴</button>
     </div>`;
   }).join('');
 }
 
-function clrRev(id){
-  st[id]='d'; save();
+function clearRev(id){
+  st[id]='done';save();
   const el=document.getElementById(id);
-  if(el)applyV(el,'d');
-  updateAll();
+  if(el)applyVidState(el,'done');
+  updateProgress();updateRevQueue();updateAllMetas();checkQuizUnlocks();
 }
-
-updateAll();
 
 // ===== ÁUDIO =====
 const audioTexts={
-  1:`Visão geral. Lira, esse plano agora está organizado com collapse em todas as pastas. Tudo fica fechado por padrão. Você abre só o que está estudando no momento. O nível três tem duas subpastas principais: fundamentos do HTML e fundamentos do CSS. Cada uma tem pastas internas com os vídeos. Você abre a pasta, assiste, pratica, e marca o estado de cada vídeo.`,
-  2:`Os três estados dos vídeos. Clica no botão verde para marcar como assistido e fixado. Clica no vermelho se ficou com dúvida. O vídeo vermelho vai automaticamente para a Fila de Revisão no topo. Quando você revisitar e fixar, clica em limpar na fila. Se clicar no botão que já está ativo, o vídeo volta para o estado neutro.`,
-  3:`Quizzes por pasta. Cada pasta interna tem seu próprio quiz. O quiz fica travado até você marcar todos os vídeos daquela pasta como concluídos. Quando todos ficam verdes, o quiz aparece desbloqueado. Responda antes de passar para a próxima pasta. No final de tudo, vá na aba Quiz Final N03 para as doze questões gerais do módulo completo.`
+  1:`Visão geral do plano. Lira, o plano tem 14 módulos. Você já concluiu os níveis um e dois. Agora está no nível três, HTML e CSS. Tudo fica fechado por padrão — abra só o que está estudando agora. Clique na pasta principal para abrir, depois na pasta interna para ver os vídeos. Marque cada vídeo conforme for assistindo e praticando.`,
+  2:`Os três estados dos vídeos. Cada vídeo tem dois botões: verde e vermelho. Se assistiu e fixou bem, clica no verde. Se ficou com dúvida, clica no vermelho. O vermelho vai automaticamente para a fila de revisão no topo da tela. Se clicar num botão já ativo, ele volta para o estado neutro.`,
+  3:`Os quizzes por pasta. Quando você marcar todos os vídeos de uma pasta como verdes, o quiz daquela pasta desbloqueia automaticamente. Responda o quiz antes de passar para a próxima pasta. Quando terminar todos os vídeos e o desafio, vá na aba Quiz Final N03 para as doze questões gerais.`
 };
-let synth=window.speechSynthesis,utt=null,playing=false,curA=1,elapsed=0,timer=null;
-function selAudio(n){stopAudio();curA=n;elapsed=0;document.getElementById('aT').textContent='0:00';document.querySelectorAll('.abtn').forEach(b=>b.classList.remove('on'));document.getElementById('ab'+n).classList.add('on');}
-function toggleAudio(){playing?stopAudio():startAudio();}
-function startAudio(){
-  if(!synth)return;synth.cancel();
-  utt=new SpeechSynthesisUtterance(audioTexts[curA]);utt.lang='pt-BR';utt.rate=0.92;
-  const v=synth.getVoices().find(v=>v.lang.startsWith('pt'));if(v)utt.voice=v;
-  utt.onend=utt.onerror=stopAudio;synth.speak(utt);playing=true;
-  document.getElementById('pB').textContent='⏸';document.getElementById('aC').classList.add('playing');
-  timer=setInterval(()=>{elapsed++;const m=Math.floor(elapsed/60),s=elapsed%60;document.getElementById('aT').textContent=m+':'+(s<10?'0':'')+s;},1000);
+
+let synth=window.speechSynthesis,utt=null,playing=false,curAudio=1,elapsed=0,timer=null;
+
+function selectAudio(n){
+  stopAudio();curAudio=n;elapsed=0;
+  document.getElementById('audioTime').textContent='0:00';
+  document.querySelectorAll('.abtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ab'+n).classList.add('active');
 }
-function stopAudio(){synth.cancel();playing=false;document.getElementById('pB').textContent='▶';document.getElementById('aC').classList.remove('playing');clearInterval(timer);}
+
+function toggleAudio(){playing?stopAudio():startAudio();}
+
+function startAudio(){
+  if(!synth)return;
+  synth.cancel();
+  utt=new SpeechSynthesisUtterance(audioTexts[curAudio]);
+  utt.lang='pt-BR';utt.rate=0.92;
+  const v=synth.getVoices().find(v=>v.lang.startsWith('pt'));
+  if(v)utt.voice=v;
+  utt.onend=utt.onerror=stopAudio;
+  synth.speak(utt);playing=true;
+  document.getElementById('playBtn').textContent='⏸';
+  document.getElementById('audioCtrl').classList.add('playing');
+  timer=setInterval(()=>{elapsed++;const m=Math.floor(elapsed/60),s=elapsed%60;document.getElementById('audioTime').textContent=m+':'+(s<10?'0':'')+s;},1000);
+}
+
+function stopAudio(){
+  synth.cancel();playing=false;
+  document.getElementById('playBtn').textContent='▶';
+  document.getElementById('audioCtrl').classList.remove('playing');
+  clearInterval(timer);
+}
+
 if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+
+// ===== INIT =====
+buildQF();
+updateProgress();
+updateRevQueue();
+updateAllMetas();
+checkQuizUnlocks();
+
+// Restaurar quizzes desbloqueados
+Object.keys(quizMap).forEach(key=>{
+  const vids=quizMap[key];
+  const allDone=vids.every(id=>st[id]==='done');
+  if(allDone){
+    const qi=document.getElementById('qi-'+key);
+    const lock=document.getElementById('qi-'+key+'-lock');
+    if(qi){qi.classList.remove('locked');qi.classList.add('unlocked');if(lock)lock.textContent='✅ Desbloqueado!';}
+    buildInlineQuiz(key);
+  }
+});
 </script>
 </body>
 </html>
